@@ -571,10 +571,10 @@
     try {
       if (val === null || val === undefined) {
         memoryStore.delete(key);
-        window.localStorage.removeItem(key);
+       setDoc(doc(db, "store", key), { value: null });
       } else {
         memoryStore.set(key, val);
-        window.localStorage.setItem(key, JSON.stringify(val));
+        setDoc(doc(db, "store", key), { value: val });
       }
     } catch (_) {
       if (val === null || val === undefined) memoryStore.delete(key);
