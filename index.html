@@ -1946,6 +1946,7 @@ import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/f
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+  onSnapshot(doc(db, "store", "testStatus"), (docSnap) => {});
   const analytics = getAnalytics(app);
 </script></body>
 </html>
