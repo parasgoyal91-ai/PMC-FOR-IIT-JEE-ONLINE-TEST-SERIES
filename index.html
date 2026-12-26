@@ -11,58 +11,22 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #06231a;
-      --card-dark: #0b3b2c;
-      --surface: #ffffff;
-      --surface-mint: #f0fdf7;
-      --ink: #06231a;
-      --ink-light: #ecfdf5;
-      --muted: #3b6959;
-      --muted-light: #a7f3d0;
-      --border: #a7f3d0;
-      --border-soft: #d1fae5;
-      --emerald: #10b981;
-      --emerald-deep: #047857;
-      --emerald-soft: #ecfdf5;
-      --gold: #b45309;
-      --gold-bg: #fef3c7;
-      --ok: #047857;
-      --ok-bg: #d1fae5;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --shadow: 0 14px 32px rgba(2, 18, 13, 0.35);
+      --bg: #06231a; --card-dark: #0b3b2c; --surface: #ffffff; --surface-mint: #f0fdf7;
+      --ink: #06231a; --ink-light: #ecfdf5; --muted: #3b6959; --muted-light: #a7f3d0;
+      --border: #a7f3d0; --border-soft: #d1fae5; --emerald: #10b981; --emerald-deep: #047857;
+      --emerald-soft: #ecfdf5; --gold: #b45309; --gold-bg: #fef3c7; --ok: #047857;
+      --ok-bg: #d1fae5; --err: #b91c1c; --err-bg: #fee2e2; --shadow: 0 14px 32px rgba(2, 18, 13, 0.35);
     }
-
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
-      font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      line-height: 1.5; overflow-x: hidden;
-    }
-
-    .topbar {
-      background: linear-gradient(135deg, #041a13 0%, #0b3b2c 58%, #047857 100%);
-      color: var(--ink-light); padding: 14px 20px; position: sticky; top: 0; z-index: 40;
-      border-bottom: 1px solid rgba(16, 185, 129, 0.35); box-shadow: 0 6px 22px rgba(2, 18, 13, 0.45);
-    }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.5; overflow-x: hidden; }
+    .topbar { background: linear-gradient(135deg, #041a13 0%, #0b3b2c 58%, #047857 100%); color: var(--ink-light); padding: 14px 20px; position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(16, 185, 129, 0.35); }
     .topbar-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      width: 46px; height: 46px; border-radius: 13px; background: rgba(16, 185, 129, 0.22);
-      border: 1px solid rgba(167, 243, 208, 0.45); display: grid; place-items: center;
-      font-weight: 800; font-size: 1.05rem; color: #ecfdf5;
-    }
+    .brand-badge { width: 46px; height: 46px; border-radius: 13px; background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(167, 243, 208, 0.45); display: grid; place-items: center; font-weight: 800; color: #ecfdf5; }
     .brand h1 { margin: 0; font-size: 1.22rem; font-weight: 800; }
     .session-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .session-pill {
-      background: rgba(236, 253, 245, 0.14); border: 1px solid rgba(167, 243, 208, 0.35);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: #ecfdf5;
-    }
-
-    button {
-      cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-      padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.84rem;
-    }
+    .session-pill { background: rgba(236, 253, 245, 0.14); border: 1px solid rgba(167, 243, 208, 0.35); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: #ecfdf5; }
+    button { cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     button.primary { background: var(--emerald); color: #041a13; border-color: var(--emerald); }
     button.forest { background: var(--card-dark); color: #ecfdf5; border-color: var(--emerald); }
@@ -70,65 +34,36 @@
     button.danger { background: var(--err); color: #ffffff; border-color: var(--err); }
     button.audit { background: var(--emerald-soft); color: var(--ink); border-color: var(--emerald); }
     button.ghost { background: rgba(255, 255, 255, 0.12); color: #ecfdf5; border-color: rgba(167, 243, 208, 0.35); }
-
-    .landing-wrap {
-      min-height: calc(100vh - 76px); display: flex; align-items: center; justify-content: center;
-      padding: 24px 16px; background: radial-gradient(circle at top, #0b3b2c 0%, #06231a 72%);
-    }
-    .landing-card {
-      width: 100%; max-width: 520px; background: var(--card-dark);
-      border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 22px; padding: 34px 26px;
-      text-align: center; box-shadow: var(--shadow); color: var(--ink-light);
-    }
-    .landing-logo {
-      width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 20px;
-      background: linear-gradient(145deg, #047857, #10b981); color: #041a13;
-      display: grid; place-items: center; font-weight: 800; font-size: 1.45rem;
-    }
+    .landing-wrap { min-height: calc(100vh - 76px); display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: radial-gradient(circle at top, #0b3b2c 0%, #06231a 72%); }
+    .landing-card { width: 100%; max-width: 520px; background: var(--card-dark); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 22px; padding: 34px 26px; text-align: center; box-shadow: var(--shadow); color: var(--ink-light); }
+    .landing-logo { width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 20px; background: linear-gradient(145deg, #047857, #10b981); color: #041a13; display: grid; place-items: center; font-weight: 800; font-size: 1.45rem; }
     .landing-kicker { margin: 0 0 6px; font-size: 0.86rem; font-weight: 700; color: var(--muted-light); }
     .landing-title { margin: 0 0 24px; font-size: 1.72rem; font-weight: 800; color: #ffffff; }
     .landing-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 520px) { .landing-btns { grid-template-columns: 1fr; } }
     .landing-btn { padding: 14px 10px; font-size: 0.92rem; border-radius: 12px; }
-
     .container { max-width: 1320px; margin: 18px auto 56px; padding: 0 16px; }
-    .toolbar-card, .class-panel {
-      background: var(--card-dark); border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 18px; padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow); color: var(--ink-light);
-    }
+    .toolbar-card, .class-panel { background: var(--card-dark); border: 1px solid rgba(16, 185, 129, 0.38); border-radius: 18px; padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow); color: var(--ink-light); }
     .toolbar-row, .class-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .class-head { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(167, 243, 208, 0.25); }
     .class-head h2 { margin: 0; font-size: 1.12rem; color: #ffffff; }
     .muted-light { color: var(--muted-light); font-size: 0.8rem; }
     .muted { color: var(--muted); font-size: 0.82rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem;
-      background: rgba(236, 253, 245, 0.12); color: var(--ink-light); border: 1px solid rgba(167, 243, 208, 0.28);
-    }
+    .chip { padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; background: rgba(236, 253, 245, 0.12); color: var(--ink-light); border: 1px solid rgba(167, 243, 208, 0.28); }
     .chip.active { background: var(--emerald); color: #041a13; border-color: var(--emerald); }
-    .search-input {
-      flex: 1 1 220px; min-width: 160px; padding: 8px 12px;
-      border: 1px solid rgba(167, 243, 208, 0.35); border-radius: 10px; font-size: 0.88rem;
-      background: #06231a; color: #ffffff;
-    }
+    .search-input { flex: 1 1 220px; min-width: 160px; padding: 8px 12px; border: 1px solid rgba(167, 243, 208, 0.35); border-radius: 10px; font-size: 0.88rem; background: #06231a; color: #ffffff; }
     .two-col, .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
     @media (max-width: 1020px) { .two-col, .admin-grid { grid-template-columns: 1fr; } }
-
     .test-list { display: flex; flex-direction: column; gap: 10px; }
-    .test-item, .student-row-card {
-      border: 1px solid var(--border-soft); border-radius: 13px; padding: 12px 14px;
-      background: var(--surface); color: var(--ink); display: flex; flex-direction: column; gap: 8px;
-    }
+    .test-item, .student-row-card { border: 1px solid var(--border-soft); border-radius: 13px; padding: 12px 14px; background: var(--surface); color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
     .student-row-card { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
     .test-top, .test-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
     .b-open { background: var(--ok-bg); color: var(--ok); }
     .b-lock { background: var(--err-bg); color: var(--err); }
     .b-l1 { background: #dcfce7; color: #166534; }
-    .b-l2 { background: #a7f3d0; color: #065f46; }
     .b-l3 { background: var(--gold-bg); color: var(--gold); }
-
     .lb-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--surface); }
     .lb-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; color: var(--ink); }
     .lb-table th, .lb-table td { padding: 9px 10px; border-bottom: 1px solid var(--border-soft); text-align: left; white-space: nowrap; }
@@ -138,23 +73,15 @@
     .att-btn.active-p { background: var(--ok); color: #fff; border-color: var(--ok); }
     .att-btn.active-a { background: var(--err); color: #fff; border-color: var(--err); }
     .att-btn.active-l { background: var(--gold); color: #fff; border-color: var(--gold); }
-
-    .backdrop {
-      position: fixed; inset: 0; background: rgba(2, 18, 13, 0.74);
-      z-index: 80; display: flex; align-items: center; justify-content: center; padding: 14px;
-    }
-    .modal {
-      width: 100%; max-width: 1040px; max-height: 92vh; overflow-y: auto;
-      background: var(--surface); color: var(--ink); border-radius: 18px; padding: 22px;
-      border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(2, 18, 13, 0.5);
-    }
+    .backdrop { position: fixed; inset: 0; background: rgba(2, 18, 13, 0.74); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal { width: 100%; max-width: 1040px; max-height: 92vh; overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: 18px; padding: 22px; border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(2, 18, 13, 0.5); }
     .modal.narrow { max-width: 460px; }
     .modal-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-soft); }
     .form-field { margin-top: 12px; }
     .form-field label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .form-field input, .form-field select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; }
+    .pass-row { display: flex; gap: 6px; align-items: center; }
     .hint-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--emerald-soft); border: 1px solid var(--border); font-size: 0.8rem; color: var(--ink); }
-
     .cbt-shell { display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: 16px; align-items: start; }
     @media (max-width: 860px) { .cbt-shell { grid-template-columns: 1fr; } }
     .cbt-main { border: 1px solid var(--border); border-radius: 14px; background: #fff; overflow: hidden; }
@@ -200,30 +127,28 @@
   const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const readStore = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
   const writeStore = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+  const norm = s => String(s ?? "").replace(/\s+/g, "").toLowerCase();
 
   function renderMath(container) {
     if (!container || !window.katex) return;
     container.querySelectorAll("[data-math]").forEach(el => {
       try {
-        window.katex.render(el.getAttribute("data-math") || "", el, {
-          throwOnError: false,
-          displayMode: el.getAttribute("data-display") === "true"
-        });
+        window.katex.render(el.getAttribute("data-math") || "", el, { throwOnError: false, displayMode: el.getAttribute("data-display") === "true" });
       } catch (_) {}
     });
   }
 
-  const KEY_ROLE = "pmc_v6_role";
-  const KEY_U11 = "pmc_v6_u11";
-  const KEY_U12 = "pmc_v6_u12";
-  const KEY_STUDENTS = "pmc_v6_students";
-  const KEY_ATTENDANCE = "pmc_v6_attendance";
-  const KEY_ATTEMPTS = "pmc_v6_attempts";
+  const KEY_ROLE = "pmc_v7_role";
+  const KEY_U11 = "pmc_v7_u11";
+  const KEY_U12 = "pmc_v7_u12";
+  const KEY_STUDENTS = "pmc_v7_students";
+  const KEY_ATTENDANCE = "pmc_v7_attendance";
+  const KEY_ATTEMPTS = "pmc_v7_attempts";
 
   const CREDS = {
-    admin:   { user: "omsairam786", pass: "parasgoel786.", label: "Admin Control" },
-    student: { user: "student",     pass: "jee@2026",      label: "Student Portal" },
-    parent:  { user: "parent",      pass: "parent@2026",   label: "Parent Portal" }
+    admin:   { users: ["omsairam786"], passes: ["parasgoel786."], label: "Admin Control" },
+    student: { users: ["student"], passes: ["jee@2026"], label: "Student Portal" },
+    parent:  { users: ["parent"], passes: ["parent@2026"], label: "Parent Portal" }
   };
 
   const DATES = [
@@ -272,9 +197,7 @@
 
   const makeTests = (cls, combos) => Array.from({ length: 25 }, (_, i) => {
     const [date, session] = DATES[i];
-    const meta = i >= 15
-      ? { level: "PYQ Mock", chapters: `JEE Main PYQ Full Class-${cls}th Maths Mix (Set ${String.fromCharCode(65 + i - 15)})` }
-      : combos[i];
+    const meta = i >= 15 ? { level: "PYQ Mock", chapters: `JEE Main PYQ Full Class-${cls}th Maths Mix (Set ${String.fromCharCode(65 + i - 15)})` } : combos[i];
     return { id: i + 1, cls, code: `${cls}-T${String(i + 1).padStart(2, "0")}`, date, session, ...meta };
   });
 
@@ -321,6 +244,7 @@
     search: "",
     leaderboardClass: "ALL",
     loginRole: null,
+    showPass: false,
     activeTest: null,
     currentQIndex: 0,
     draftAnswer: undefined,
@@ -345,10 +269,7 @@
     writeStore(KEY_ATTENDANCE, state.attendance);
     writeStore(KEY_ATTEMPTS, state.attempts);
     if (window.__pmcFirebase?.saveShared) {
-      window.__pmcFirebase.saveShared({
-        u11: state.u11, u12: state.u12,
-        students: state.students, attendance: state.attendance
-      }).catch(() => {});
+      window.__pmcFirebase.saveShared({ u11: state.u11, u12: state.u12, students: state.students, attendance: state.attendance }).catch(() => {});
     }
   }
 
@@ -359,10 +280,7 @@
       if (data.u12) state.u12 = { ...defaultLocks(), ...data.u12 };
       if (Array.isArray(data.students) && data.students.length) state.students = data.students;
       if (data.attendance) state.attendance = data.attendance;
-      writeStore(KEY_U11, state.u11);
-      writeStore(KEY_U12, state.u12);
-      writeStore(KEY_STUDENTS, state.students);
-      writeStore(KEY_ATTENDANCE, state.attendance);
+      writeStore(KEY_U11, state.u11); writeStore(KEY_U12, state.u12); writeStore(KEY_STUDENTS, state.students); writeStore(KEY_ATTENDANCE, state.attendance);
     }
     const pill = document.getElementById("syncPill");
     if (pill) pill.textContent = state.cloudConnected ? "Firebase Live" : "Local Sync";
@@ -378,146 +296,81 @@
     render();
   };
 
-  function openLogin(role) { state.loginRole = role; renderModal(); }
+  function openLogin(role) { state.loginRole = role; state.showPass = false; renderModal(); }
   function closeModal() { clearInterval(state.timerId); state.loginRole = null; state.activeTest = null; state.result = null; renderModal(); }
+
+  function fillAdminExact() {
+    const u = document.getElementById("loginUser");
+    const p = document.getElementById("loginPass");
+    if (u) u.value = "omsairam786";
+    if (p) p.value = "parasgoel786.";
+    state.showPass = true;
+    renderModal();
+  }
 
   function submitLogin(e) {
     e.preventDefault();
     const role = state.loginRole;
-    const idRaw = (document.getElementById("loginUser")?.value || "").trim();
-    const idLower = idRaw.toLowerCase();
-    const pass = (document.getElementById("loginPass")?.value || "").trim();
+    const u = norm(document.getElementById("loginUser")?.value);
+    const p = norm(document.getElementById("loginPass")?.value);
     const errEl = document.getElementById("loginErr");
 
     if (role === "admin") {
-      if (idLower === CREDS.admin.user && pass === CREDS.admin.pass) {
+      const okUser = CREDS.admin.users.map(norm).includes(u);
+      const okPass = CREDS.admin.passes.map(norm).includes(p);
+      if (okUser && okPass) {
         state.role = "admin";
         state.sessionLabel = CREDS.admin.label;
         writeStore(KEY_ROLE, "admin");
-        closeModal();
-        render();
-        showToast("Admin Login सफल");
+        closeModal(); render(); showToast("Admin Login सफल");
         return;
       }
-      if (errEl) errEl.textContent = "Invalid Admin ID or Password.";
+      if (errEl) errEl.textContent = "Admin Login Failed: User = omsairam786, Pass = parasgoel786.";
       return;
     }
 
     const stuMatch = state.students.find((s, i) => {
       const roll = 101 + i;
       const slug = s.name.toLowerCase().replace(/[^a-z0-9]/g, "");
-      return [s.id.toLowerCase(), `${slug}_stu${roll}`, s.name.toLowerCase()].includes(idLower);
+      return [s.id, `${slug}_stu${roll}`, s.name].map(norm).includes(u);
     });
 
     if (role === "student") {
-      if (idLower === CREDS.student.user && pass === CREDS.student.pass) {
-        state.role = "student";
-        state.activeStudentId = state.students[0].id;
-        state.sessionLabel = CREDS.student.label;
-      } else if (stuMatch && pass === (stuMatch.pass || `pmc@${stuMatch.id.split("-")[1]}`)) {
-        state.role = "student";
-        state.activeStudentId = stuMatch.id;
-        state.sessionLabel = `${stuMatch.name} (${stuMatch.id})`;
-      } else {
-        if (errEl) errEl.textContent = "Invalid Student ID or Password.";
-        return;
-      }
-      writeStore(KEY_ROLE, "student");
-      closeModal();
-      render();
-      showToast(`Logged in: ${state.sessionLabel}`);
-      return;
+      if (u === "student" && p === norm("jee@2026")) {
+        state.role = "student"; state.activeStudentId = state.students[0].id; state.sessionLabel = CREDS.student.label;
+      } else if (stuMatch && p === norm(stuMatch.pass || `pmc@${stuMatch.id.split("-")[1]}`)) {
+        state.role = "student"; state.activeStudentId = stuMatch.id; state.sessionLabel = `${stuMatch.name} (${stuMatch.id})`;
+      } else { if (errEl) errEl.textContent = "Invalid Student ID or Password."; return; }
+      writeStore(KEY_ROLE, "student"); closeModal(); render(); showToast(`Logged in: ${state.sessionLabel}`); return;
     }
 
     if (role === "parent") {
-      if (idLower === CREDS.parent.user && pass === CREDS.parent.pass) {
-        state.role = "parent";
-        state.parentLockedStudentId = null;
-        state.sessionLabel = CREDS.parent.label;
-      } else if (stuMatch && pass === CREDS.parent.pass) {
-        state.role = "parent";
-        state.parentSelectedStudentId = stuMatch.id;
-        state.parentLockedStudentId = stuMatch.id;
-        state.sessionLabel = `Parent • ${stuMatch.name}`;
-      } else {
-        if (errEl) errEl.textContent = "Invalid Parent ID or Password.";
-        return;
-      }
-      writeStore(KEY_ROLE, "parent");
-      closeModal();
-      render();
-      showToast(`Logged in: ${state.sessionLabel}`);
+      if (u === "parent" && p === norm("parent@2026")) {
+        state.role = "parent"; state.parentLockedStudentId = null; state.sessionLabel = CREDS.parent.label;
+      } else if (stuMatch && p === norm("parent@2026")) {
+        state.role = "parent"; state.parentSelectedStudentId = stuMatch.id; state.parentLockedStudentId = stuMatch.id; state.sessionLabel = `Parent • ${stuMatch.name}`;
+      } else { if (errEl) errEl.textContent = "Invalid Parent ID or Password."; return; }
+      writeStore(KEY_ROLE, "parent"); closeModal(); render(); showToast(`Logged in: ${state.sessionLabel}`);
     }
   }
 
-  function logout() {
-    clearInterval(state.timerId);
-    state.role = null;
-    state.parentLockedStudentId = null;
-    writeStore(KEY_ROLE, null);
-    render();
-  }
-
-  function toggleUnlock(cls, id, open) {
-    if (cls === "11") state.u11[id] = open;
-    else state.u12[id] = open;
-    syncCloud();
-    render();
-    showToast(`${cls}-T${String(id).padStart(2,"0")} ${open ? "Unlocked" : "Locked"}`);
-  }
-
-  function bulkUnlock(cls, open) {
-    const m = cls === "11" ? state.u11 : state.u12;
-    for (let i = 1; i <= 25; i++) m[i] = open;
-    syncCloud();
-    render();
-    showToast(`Class ${cls}th all 25 tests ${open ? "Unlocked" : "Locked"}`);
-  }
-
-  function addStudent(e) {
-    e.preventDefault();
-    const name = document.getElementById("newStuName").value.trim();
-    const cls = document.getElementById("newStuClass").value;
-    if (!name) return;
-    const roll = 101 + state.students.length;
-    state.students.push({ id: `STU-${roll}`, name, cls, pass: `pmc@${roll}` });
-    document.getElementById("newStuName").value = "";
-    syncCloud();
-    render();
-    showToast(`Added ${name} (STU-${roll})`);
-  }
-
-  function removeStudent(id) {
-    if (state.students.length <= 1) return;
-    state.students = state.students.filter(s => s.id !== id);
-    syncCloud();
-    render();
-  }
-
-  function setAttendance(stuId, status) {
-    state.attendance[state.attendanceDate] = { ...(state.attendance[state.attendanceDate] || {}), [stuId]: status };
-    syncCloud();
-    render();
-  }
+  function logout() { clearInterval(state.timerId); state.role = null; state.parentLockedStudentId = null; writeStore(KEY_ROLE, null); render(); }
+  function toggleUnlock(cls, id, open) { if (cls === "11") state.u11[id] = open; else state.u12[id] = open; syncCloud(); render(); showToast(`${cls}-T${String(id).padStart(2,"0")} ${open ? "Unlocked" : "Locked"}`); }
+  function bulkUnlock(cls, open) { const m = cls === "11" ? state.u11 : state.u12; for (let i = 1; i <= 25; i++) m[i] = open; syncCloud(); render(); showToast(`Class ${cls}th all 25 tests ${open ? "Unlocked" : "Locked"}`); }
+  function addStudent(e) { e.preventDefault(); const name = document.getElementById("newStuName").value.trim(); const cls = document.getElementById("newStuClass").value; if (!name) return; const roll = 101 + state.students.length; state.students.push({ id: `STU-${roll}`, name, cls, pass: `pmc@${roll}` }); document.getElementById("newStuName").value = ""; syncCloud(); render(); showToast(`Added ${name} (STU-${roll})`); }
+  function removeStudent(id) { if (state.students.length <= 1) return; state.students = state.students.filter(s => s.id !== id); syncCloud(); render(); }
+  function setAttendance(stuId, status) { state.attendance[state.attendanceDate] = { ...(state.attendance[state.attendanceDate] || {}), [stuId]: status }; syncCloud(); render(); }
 
   function buildQuestions(test) {
     const bank = test.cls === "11" ? BANK_11 : BANK_12;
-    return Array.from({ length: 25 }, (_, i) => {
-      const b = bank[i % bank.length];
-      return { id: i + 1, text: `Q${i + 1}: ${b.q}`, math: b.math, opts: b.opts, ans: b.ans, sol: b.sol };
-    });
+    return Array.from({ length: 25 }, (_, i) => { const b = bank[i % bank.length]; return { id: i + 1, text: `Q${i + 1}: ${b.q}`, math: b.math, opts: b.opts, ans: b.ans, sol: b.sol }; });
   }
 
   function startTest(cls, id) {
     const open = cls === "11" ? state.u11[id] : state.u12[id];
     if (!open) return showToast("यह टेस्ट Admin ने लॉक किया हुआ है।");
     const t = (cls === "11" ? TESTS_11 : TESTS_12).find(x => x.id === id);
-    state.activeTest = t;
-    state.currentQIndex = 0;
-    state.draftAnswer = undefined;
-    state.answers = {};
-    state.result = null;
-    state.secondsLeft = 3600;
+    state.activeTest = t; state.currentQIndex = 0; state.draftAnswer = undefined; state.answers = {}; state.result = null; state.secondsLeft = 3600;
     clearInterval(state.timerId);
     state.timerId = setInterval(() => {
       state.secondsLeft--;
@@ -530,45 +383,26 @@
 
   function submitTest() {
     clearInterval(state.timerId);
-    const t = state.activeTest;
-    const qs = buildQuestions(t);
-    const ansMap = { ...state.answers };
+    const t = state.activeTest; const qs = buildQuestions(t); const ansMap = { ...state.answers };
     if (state.draftAnswer !== undefined) ansMap[qs[state.currentQIndex].id] = state.draftAnswer;
     let correct = 0, wrong = 0, skipped = 0;
-    qs.forEach(q => {
-      if (ansMap[q.id] === undefined) skipped++;
-      else if (ansMap[q.id] === q.ans) correct++;
-      else wrong++;
-    });
+    qs.forEach(q => { if (ansMap[q.id] === undefined) skipped++; else if (ansMap[q.id] === q.ans) correct++; else wrong++; });
     const attempted = correct + wrong;
-    const result = {
-      correct, wrong, skipped,
-      score: correct * 4 - wrong,
-      accuracy: attempted ? Math.round((correct / attempted) * 100) : 0,
-      selectedAnswers: ansMap
-    };
+    const result = { correct, wrong, skipped, score: correct * 4 - wrong, accuracy: attempted ? Math.round((correct / attempted) * 100) : 0, selectedAnswers: ansMap };
     const key = `${state.activeStudentId}_${t.cls}_${t.id}`;
     state.attempts[key] = { id: key, studentId: state.activeStudentId, cls: t.cls, testId: t.id, result };
     syncCloud();
-    if (window.__pmcFirebase?.saveAttempt) {
-      window.__pmcFirebase.saveAttempt(key, state.attempts[key]).catch(() => {});
-    }
-    state.result = result;
-    render();
-    renderModal();
+    if (window.__pmcFirebase?.saveAttempt) window.__pmcFirebase.saveAttempt(key, state.attempts[key]).catch(() => {});
+    state.result = result; render(); renderModal();
   }
 
   function renderLeaderboard() {
-    const rows = state.students
-      .filter(s => state.leaderboardClass === "ALL" || s.cls === state.leaderboardClass)
-      .map(s => {
-        const recs = Object.values(state.attempts).filter(a => a.studentId === s.id && a.result);
-        const total = recs.reduce((sum, r) => sum + Number(r.result.score || 0), 0);
-        const acc = recs.length ? Math.round(recs.reduce((sum, r) => sum + Number(r.result.accuracy || 0), 0) / recs.length) : 0;
-        return { ...s, count: recs.length, total, acc };
-      })
-      .sort((a, b) => (b.count - a.count) || (b.total - a.total));
-
+    const rows = state.students.filter(s => state.leaderboardClass === "ALL" || s.cls === state.leaderboardClass).map(s => {
+      const recs = Object.values(state.attempts).filter(a => a.studentId === s.id && a.result);
+      const total = recs.reduce((sum, r) => sum + Number(r.result.score || 0), 0);
+      const acc = recs.length ? Math.round(recs.reduce((sum, r) => sum + Number(r.result.accuracy || 0), 0) / recs.length) : 0;
+      return { ...s, count: recs.length, total, acc };
+    }).sort((a, b) => (b.count - a.count) || (b.total - a.total));
     return `
       <section class="class-panel">
         <div class="class-head">
@@ -582,18 +416,7 @@
         <div class="lb-table-wrap">
           <table class="lb-table">
             <thead><tr><th>ID</th><th>Student</th><th>Class</th><th>Tests</th><th>Score</th><th>Accuracy</th></tr></thead>
-            <tbody>
-              ${rows.map(r => `
-                <tr>
-                  <td><strong>${escapeHtml(r.id)}</strong></td>
-                  <td>${escapeHtml(r.name)}</td>
-                  <td>${escapeHtml(r.cls)}th</td>
-                  <td>${r.count}</td>
-                  <td>${r.count ? `${r.total} / ${r.count*100}` : "—"}</td>
-                  <td>${r.count ? `${r.acc}%` : "—"}</td>
-                </tr>
-              `).join("")}
-            </tbody>
+            <tbody>${rows.map(r => `<tr><td><strong>${escapeHtml(r.id)}</strong></td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.cls)}th</td><td>${r.count}</td><td>${r.count ? `${r.total} / ${r.count*100}` : "—"}</td><td>${r.count ? `${r.acc}%` : "—"}</td></tr>`).join("")}</tbody>
           </table>
         </div>
       </section>
@@ -621,12 +444,10 @@
       `;
       return;
     }
-
     headerSession.style.display = "flex";
     document.getElementById("sessionLabel").textContent = `${state.role.toUpperCase()} • ${state.sessionLabel}`;
     const isAdmin = state.role === "admin";
     const isParent = state.role === "parent";
-
     const panel = (cls, tests) => {
       const locks = cls === "11" ? state.u11 : state.u12;
       const list = tests.filter(t => {
@@ -648,19 +469,13 @@
               const att = state.attempts[`${isParent ? state.parentSelectedStudentId : state.activeStudentId}_${cls}_${t.id}`]?.result;
               return `
                 <div class="test-item">
-                  <div class="test-top">
-                    <div><strong>${t.code}</strong> <span class="muted">${t.date} (${t.session})</span> <span class="badge b-l1">${t.level}</span></div>
-                    <span class="badge ${isOpen ? "b-open" : "b-lock"}">${isOpen ? "Unlocked" : "Locked"}</span>
-                  </div>
+                  <div class="test-top"><div><strong>${t.code}</strong> <span class="muted">${t.date} (${t.session})</span> <span class="badge b-l1">${t.level}</span></div><span class="badge ${isOpen ? "b-open" : "b-lock"}">${isOpen ? "Unlocked" : "Locked"}</span></div>
                   <div style="font-size:0.85rem;font-weight:600;">${escapeHtml(t.chapters)}</div>
                   <div class="test-bottom">
                     <span class="muted">${att ? `Score: <strong>${att.score}/100</strong> • Acc: <strong>${att.accuracy}%</strong>` : "25 Qs • +4/−1"}</span>
                     <div style="display:flex;gap:6px;">
-                      ${isAdmin ? (isOpen
-                        ? `<button class="danger" onclick="toggleUnlock('${cls}',${t.id},false)">Lock</button>`
-                        : `<button class="ok" onclick="toggleUnlock('${cls}',${t.id},true)">Unlock</button>`)
-                      : isParent
-                        ? `<span class="badge ${att ? "b-open" : "b-l3"}">${att ? `${att.score}/100` : "Pending"}</span>`
+                      ${isAdmin ? (isOpen ? `<button class="danger" onclick="toggleUnlock('${cls}',${t.id},false)">Lock</button>` : `<button class="ok" onclick="toggleUnlock('${cls}',${t.id},true)">Unlock</button>`)
+                        : isParent ? `<span class="badge ${att ? "b-open" : "b-l3"}">${att ? `${att.score}/100` : "Pending"}</span>`
                         : `<button class="primary" ${!isOpen ? "disabled" : ""} onclick="startTest('${cls}',${t.id})">${att ? "Re-Attempt" : isOpen ? "Start Test" : "Locked"}</button>`}
                     </div>
                   </div>
@@ -671,17 +486,12 @@
         </section>
       `;
     };
-
     const dayAtt = state.attendance[state.attendanceDate] || {};
     root.innerHTML = `
       <div class="container">
         <section class="toolbar-card">
           <div class="toolbar-row">
-            <div class="chips">
-              ${[["ALL","All Tests"],["UNLOCKED","Unlocked"],["LOCKED","Locked"]].map(([k,l]) =>
-                `<button class="chip ${state.filter===k?"active":""}" onclick="state.filter='${k}';render();">${l}</button>`
-              ).join("")}
-            </div>
+            <div class="chips">${[["ALL","All Tests"],["UNLOCKED","Unlocked"],["LOCKED","Locked"]].map(([k,l]) => `<button class="chip ${state.filter===k?"active":""}" onclick="state.filter='${k}';render();">${l}</button>`).join("")}</div>
             <input class="search-input" value="${escapeHtml(state.search)}" oninput="state.search=this.value;render();" placeholder="Search code (12-T01), chapter, date..." />
           </div>
         </section>
@@ -695,27 +505,11 @@
                 <select id="newStuClass" class="search-input"><option value="11">11th</option><option value="12" selected>12th</option></select>
                 <button class="primary" type="submit">Add</button>
               </form>
-              <div class="test-list">
-                ${state.students.map(s => `<div class="student-row-card"><div><strong>${escapeHtml(s.name)}</strong> <span class="muted">(${s.id} • ${s.cls}th)</span></div><button class="danger" onclick="removeStudent('${s.id}')">Remove</button></div>`).join("")}
-              </div>
+              <div class="test-list">${state.students.map(s => `<div class="student-row-card"><div><strong>${escapeHtml(s.name)}</strong> <span class="muted">(${s.id} • ${s.cls}th)</span></div><button class="danger" onclick="removeStudent('${s.id}')">Remove</button></div>`).join("")}</div>
             </div>
             <div class="class-panel">
-              <div class="class-head">
-                <h2>Attendance — ${state.attendanceDate}</h2>
-                <select onchange="state.attendanceDate=this.value;render();" class="search-input" style="max-width:130px;">
-                  ${SCHEDULE_DATES.map(d => `<option value="${d}" ${d===state.attendanceDate?"selected":""}>${d}</option>`).join("")}
-                </select>
-              </div>
-              <div class="test-list">
-                ${state.students.map(s => {
-                  const st = dayAtt[s.id] || "";
-                  return `<div class="student-row-card"><div><strong>${escapeHtml(s.name)}</strong></div><div class="att-chip-group">
-                    <button class="att-btn ${st==="P"?"active-p":""}" onclick="setAttendance('${s.id}','P')">P</button>
-                    <button class="att-btn ${st==="A"?"active-a":""}" onclick="setAttendance('${s.id}','A')">A</button>
-                    <button class="att-btn ${st==="L"?"active-l":""}" onclick="setAttendance('${s.id}','L')">L</button>
-                  </div></div>`;
-                }).join("")}
-              </div>
+              <div class="class-head"><h2>Attendance — ${state.attendanceDate}</h2><select onchange="state.attendanceDate=this.value;render();" class="search-input" style="max-width:130px;">${SCHEDULE_DATES.map(d => `<option value="${d}" ${d===state.attendanceDate?"selected":""}>${d}</option>`).join("")}</select></div>
+              <div class="test-list">${state.students.map(s => { const st = dayAtt[s.id] || ""; return `<div class="student-row-card"><div><strong>${escapeHtml(s.name)}</strong></div><div class="att-chip-group"><button class="att-btn ${st==="P"?"active-p":""}" onclick="setAttendance('${s.id}','P')">P</button><button class="att-btn ${st==="A"?"active-a":""}" onclick="setAttendance('${s.id}','A')">A</button><button class="att-btn ${st==="L"?"active-l":""}" onclick="setAttendance('${s.id}','L')">L</button></div></div>`; }).join("")}</div>
             </div>
           </section>
         ` : ""}
@@ -733,48 +527,40 @@
           <div class="modal narrow">
             <div class="modal-head"><h3 style="margin:0;">${r.toUpperCase()} Login</h3><button onclick="closeModal()">Close</button></div>
             <form onsubmit="submitLogin(event)">
-              <div class="form-field"><label>Username / Roll ID</label><input id="loginUser" required placeholder="${r==='admin'?'OmSaiRam786':'STU-101'}" /></div>
-              <div class="form-field"><label>Password</label><input id="loginPass" type="password" required placeholder="Enter password" /></div>
+              <div class="form-field"><label>Username / Roll ID</label><input id="loginUser" required autocapitalize="none" autocomplete="username" placeholder="${r==='admin'?'omsairam786':'STU-101'}" /></div>
+              <div class="form-field">
+                <label>Password</label>
+                <div class="pass-row">
+                  <input id="loginPass" type="${state.showPass?'text':'password'}" required autocapitalize="none" autocomplete="current-password" placeholder="Enter password" />
+                  <button type="button" onclick="state.showPass=!state.showPass;renderModal();">${state.showPass?'Hide':'Show'}</button>
+                </div>
+              </div>
               <div id="loginErr" style="color:var(--err);font-weight:700;margin-top:8px;"></div>
-              <button class="primary" style="width:100%;margin-top:12px;" type="submit">Login</button>
+              <div style="display:flex;gap:8px;margin-top:12px;">
+                <button class="primary" style="flex:1;" type="submit">Login</button>
+                ${r==='admin' ? `<button type="button" class="audit" onclick="fillAdminExact()">Fill Exact</button>` : ""}
+              </div>
             </form>
             <div class="hint-box">
-              ${r === "admin"
-                ? "Admin: <code>OmSaiRam786</code> / <code>ParasGoel786.</code>"
-                : r === "student"
-                  ? "Student: <code>STU-101</code>..<code>STU-108</code> / <code>pmc@101</code>..<code>pmc@108</code> (या <code>student</code> / <code>jee@2026</code>)"
-                  : "Parent: <code>STU-101</code>..<code>STU-108</code> / <code>parent@2026</code> (या <code>parent</code> / <code>parent@2026</code>)"}
+              ${r === "admin" ? "Admin: <code>omsairam786</code> / <code>parasgoel786.</code>"
+                : r === "student" ? "Student: <code>student</code> / <code>jee@2026</code> (या <code>STU-101</code>..<code>STU-108</code> / <code>pmc@101</code>..<code>pmc@108</code>)"
+                : "Parent: <code>parent</code> / <code>parent@2026</code> (या <code>STU-101</code>..<code>STU-108</code> / <code>parent@2026</code>)"}
             </div>
           </div>
         </div>
       `;
       return;
     }
-
     if (state.activeTest) {
-      const t = state.activeTest;
-      const qs = buildQuestions(t);
-      const q = qs[state.currentQIndex];
+      const t = state.activeTest; const qs = buildQuestions(t); const q = qs[state.currentQIndex];
       const cur = state.draftAnswer !== undefined ? state.draftAnswer : state.answers[q.id];
-      const m = String(Math.floor(state.secondsLeft/60)).padStart(2,"0");
-      const s = String(state.secondsLeft%60).padStart(2,"0");
+      const m = String(Math.floor(state.secondsLeft/60)).padStart(2,"0"); const s = String(state.secondsLeft%60).padStart(2,"0");
       root.innerHTML = `
         <div class="backdrop">
           <div class="modal">
-            <div class="modal-head">
-              <div><h3 style="margin:0;">${t.code} • ${escapeHtml(t.chapters)}</h3></div>
-              <div style="display:flex;gap:8px;align-items:center;">
-                ${!state.result ? `<span class="timer" id="runnerTimer">${m}:${s}</span>` : ""}
-                <button onclick="closeModal()">Exit</button>
-              </div>
-            </div>
+            <div class="modal-head"><div><h3 style="margin:0;">${t.code} • ${escapeHtml(t.chapters)}</h3></div><div style="display:flex;gap:8px;align-items:center;">${!state.result ? `<span class="timer" id="runnerTimer">${m}:${s}</span>` : ""}<button onclick="closeModal()">Exit</button></div></div>
             ${state.result ? `
-              <div class="stats-row">
-                <div class="stat-box"><strong>${state.result.score}/100</strong><div>Score</div></div>
-                <div class="stat-box"><strong>${state.result.accuracy}%</strong><div>Accuracy</div></div>
-                <div class="stat-box"><strong>${state.result.correct}</strong><div>Correct</div></div>
-                <div class="stat-box"><strong>${state.result.wrong}</strong><div>Wrong</div></div>
-              </div>
+              <div class="stats-row"><div class="stat-box"><strong>${state.result.score}/100</strong><div>Score</div></div><div class="stat-box"><strong>${state.result.accuracy}%</strong><div>Accuracy</div></div><div class="stat-box"><strong>${state.result.correct}</strong><div>Correct</div></div><div class="stat-box"><strong>${state.result.wrong}</strong><div>Wrong</div></div></div>
               ${qs.map(item => `<div class="q-card"><strong>${escapeHtml(item.text)}</strong><div class="muted">Ans: (${String.fromCharCode(65+item.ans)}) • Sol: ${escapeHtml(item.sol)}</div></div>`).join("")}
             ` : `
               <div class="cbt-shell">
@@ -783,23 +569,14 @@
                   <div class="cbt-q-body">
                     <p style="font-weight:700;">${escapeHtml(q.text)}</p>
                     <div class="cbt-math-box" data-display="true" data-math="${escapeHtml(q.math)}"></div>
-                    <div class="cbt-opts">
-                      ${q.opts.map((opt, idx) => `<label class="cbt-opt ${cur===idx?"selected":""}"><input type="radio" name="opt" ${cur===idx?"checked":""} onchange="state.draftAnswer=${idx};renderModal();" /><span>(${String.fromCharCode(65+idx)}) <span data-math="${escapeHtml(opt)}"></span></span></label>`).join("")}
-                    </div>
+                    <div class="cbt-opts">${q.opts.map((opt, idx) => `<label class="cbt-opt ${cur===idx?"selected":""}"><input type="radio" name="opt" ${cur===idx?"checked":""} onchange="state.draftAnswer=${idx};renderModal();" /><span>(${String.fromCharCode(65+idx)}) <span data-math="${escapeHtml(opt)}"></span></span></label>`).join("")}</div>
                   </div>
                   <div class="cbt-footer">
                     <button ${state.currentQIndex===0?"disabled":""} onclick="state.currentQIndex--;state.draftAnswer=undefined;renderModal();">Prev</button>
-                    <div style="display:flex;gap:8px;">
-                      <button class="primary" onclick="if(state.draftAnswer!==undefined)state.answers[q.id]=state.draftAnswer;state.draftAnswer=undefined;if(state.currentQIndex<24)state.currentQIndex++;renderModal();">Save &amp; Next</button>
-                      <button class="ok" onclick="submitTest()">Submit</button>
-                    </div>
+                    <div style="display:flex;gap:8px;"><button class="primary" onclick="if(state.draftAnswer!==undefined)state.answers[q.id]=state.draftAnswer;state.draftAnswer=undefined;if(state.currentQIndex<24)state.currentQIndex++;renderModal();">Save &amp; Next</button><button class="ok" onclick="submitTest()">Submit</button></div>
                   </div>
                 </div>
-                <aside class="cbt-palette">
-                  <div class="cbt-grid">
-                    ${qs.map((item, idx) => `<button class="q-num-btn ${state.answers[item.id]!==undefined?"answered":""} ${idx===state.currentQIndex?"current":""}" onclick="state.currentQIndex=${idx};state.draftAnswer=undefined;renderModal();">${item.id}</button>`).join("")}
-                  </div>
-                </aside>
+                <aside class="cbt-palette"><div class="cbt-grid">${qs.map((item, idx) => `<button class="q-num-btn ${state.answers[item.id]!==undefined?"answered":""} ${idx===state.currentQIndex?"current":""}" onclick="state.currentQIndex=${idx};state.draftAnswer=undefined;renderModal();">${item.id}</button>`).join("")}</div></aside>
               </div>
             `}
           </div>
@@ -811,8 +588,7 @@
     root.innerHTML = "";
   }
 
-  render();
-  renderModal();
+  render(); renderModal();
   </script>
 
   <script type="module">
@@ -836,18 +612,12 @@
       const db = getFirestore(app);
       const sharedRef = doc(db, "pmc_state", "live");
       const attemptsRef = collection(db, "pmc_attempts");
-
       window.__pmcFirebase = {
         saveShared: (payload) => setDoc(sharedRef, { ...payload, updatedAt: Date.now() }, { merge: true }),
         saveAttempt: (id, payload) => setDoc(doc(db, "pmc_attempts", id), payload, { merge: true })
       };
-
       onSnapshot(sharedRef, snap => window.applyCloudState(snap.exists() ? snap.data() : null, true), () => window.applyCloudState(null, false));
-      onSnapshot(attemptsRef, snap => {
-        const arr = [];
-        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
-        window.applyCloudAttempts(arr);
-      }, () => {});
+      onSnapshot(attemptsRef, snap => { const arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() })); window.applyCloudAttempts(arr); }, () => {});
     } catch (_) {
       window.applyCloudState(null, false);
     }
