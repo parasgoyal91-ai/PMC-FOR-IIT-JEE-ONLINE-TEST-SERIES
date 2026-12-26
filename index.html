@@ -105,7 +105,6 @@
     button:disabled { opacity: 0.48; cursor: not-allowed; }
     button.primary { background: var(--emerald); color: #041a13; border-color: var(--emerald); }
     button.forest { background: var(--card-dark); color: #ecfdf5; border-color: var(--emerald); }
-    button.teacher { background: #0f766e; color: #ffffff; border-color: #5eead4; }
     button.ok { background: var(--emerald-deep); color: #ffffff; border-color: var(--emerald); }
     button.danger { background: var(--err); color: #ffffff; border-color: var(--err); }
     button.audit { background: var(--emerald-soft); color: var(--ink); border-color: var(--emerald); }
@@ -125,7 +124,7 @@
     }
     .landing-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       background: var(--card-dark);
       border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 22px;
@@ -147,10 +146,10 @@
       font-size: 1.45rem;
     }
     .landing-kicker { margin: 0 0 6px; font-size: 0.86rem; font-weight: 700; color: var(--muted-light); }
-    .landing-title { margin: 0 0 24px; font-size: 1.72rem; font-weight: 800; color: #ffffff; }
-    .landing-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .landing-title { margin: 0 0 26px; font-size: 1.72rem; font-weight: 800; color: #ffffff; }
+    .landing-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 520px) { .landing-btns { grid-template-columns: 1fr; } }
-    .landing-btn { padding: 14px 10px; font-size: 0.92rem; border-radius: 12px; }
+    .landing-btn { padding: 14px 12px; font-size: 0.94rem; border-radius: 12px; }
 
     .container { max-width: 1320px; margin: 18px auto 56px; padding: 0 16px; }
     .toolbar-card {
@@ -521,7 +520,7 @@
         </div>
       </div>
       <div class="session-box" id="headerSession" style="display:none;">
-        <span class="session-pill" id="syncPill">Firebase Auth + Live</span>
+        <span class="session-pill" id="syncPill">Firebase Sync</span>
         <span class="session-pill" id="sessionLabel">Session</span>
         <button class="ghost" onclick="logout()">Logout</button>
       </div>
@@ -608,12 +607,8 @@
     });
   }
 
-  window.addEventListener("load", () => {
-    const modal = document.getElementById("modalRoot");
-    if (modal && modal.innerHTML.trim()) renderMath(modal);
-  });
-
   const KEY_ROLE = "pmc_v4_role";
+  const KEY_USER_META = "pmc_v4_user_meta";
   const KEY_U11 = "pmc_v4_u11";
   const KEY_U12 = "pmc_v4_u12";
   const KEY_A11 = "pmc_v4_a11";
@@ -627,7 +622,7 @@
     admin: "Admin Control",
     teacher: "Teacher Portal",
     student: "Student Portal",
-    parent: "Parent Portal"
+    parent: "Parents Portal"
   };
 
   const DATES = [
@@ -729,14 +724,14 @@
   function defaultAuditMap(tests) { const m = {}; tests.forEach(t => { m[t.id] = { rating: "Balanced", note: "Ready for pre-release inspection." }; }); return m; }
   function defaultStudents() {
     return [
-      { id: "STU-101", name: "Navya Bishnoi", cls: "12", phone: "" },
-      { id: "STU-102", name: "Bhavishya Bishnoi", cls: "12", phone: "" },
-      { id: "STU-103", name: "Raghav Sharma", cls: "11", phone: "" },
-      { id: "STU-104", name: "Chhavi Khurana", cls: "11", phone: "" },
-      { id: "STU-105", name: "Hidaya", cls: "11", phone: "" },
-      { id: "STU-106", name: "Tanishq", cls: "11", phone: "" },
-      { id: "STU-107", name: "Ranvijay", cls: "11", phone: "" },
-      { id: "STU-108", name: "Simran", cls: "11", phone: "" }
+      { id: "STU-101", name: "Navya Bishnoi", cls: "12", email: "navya@pmcjee.in" },
+      { id: "STU-102", name: "Bhavishya Bishnoi", cls: "12", email: "bhavishya@pmcjee.in" },
+      { id: "STU-103", name: "Raghav Sharma", cls: "11", email: "raghav@pmcjee.in" },
+      { id: "STU-104", name: "Chhavi Khurana", cls: "11", email: "chhavi@pmcjee.in" },
+      { id: "STU-105", name: "Hidaya", cls: "11", email: "hidaya@pmcjee.in" },
+      { id: "STU-106", name: "Tanishq", cls: "11", email: "tanishq@pmcjee.in" },
+      { id: "STU-107", name: "Ranvijay", cls: "11", email: "ranvijay@pmcjee.in" },
+      { id: "STU-108", name: "Simran", cls: "11", email: "simran@pmcjee.in" }
     ];
   }
 
@@ -744,13 +739,12 @@
 
   const state = {
     role: readStore(KEY_ROLE, null),
-    authUser: null,
-    userProfile: null,
+    userMeta: readStore(KEY_USER_META, { uid: "", email: "", studentId: "STU-101", lockedStudentId: null }),
     u11: readStore(KEY_U11, defaultLockMap(TESTS_11)),
     u12: readStore(KEY_U12, defaultLockMap(TESTS_12)),
     a11: readStore(KEY_A11, {}),
     a12: readStore(KEY_A12, {}),
-    attemptsByStudent: {},
+    allAttempts: {},
     aud11: readStore(KEY_AUD11, defaultAuditMap(TESTS_11)),
     aud12: readStore(KEY_AUD12, defaultAuditMap(TESTS_12)),
     students: readStore(KEY_STUDENTS, defaultStudents()),
@@ -763,10 +757,11 @@
     leaderboardTest: "OVERALL",
     sessionLabel: "",
     cloudConnected: false,
-    authBusy: false,
+    authReady: false,
     filter: "ALL",
     search: "",
     loginRole: null,
+    loginBusy: false,
     scheduleClass: null,
     inspectTest: null,
     inspectShowSol: true,
@@ -784,7 +779,10 @@
     timerId: null
   };
 
-  function isStaffRole() { return state.role === "admin" || state.role === "teacher"; }
+  function isStaffRole(role) {
+    return role === "admin" || role === "teacher";
+  }
+
   function getUnlockMap(cls) { return cls === "11" ? state.u11 : state.u12; }
   function getAttemptMap(cls) { return cls === "11" ? state.a11 : state.a12; }
   function getAuditMap(cls) { return cls === "11" ? state.aud11 : state.aud12; }
@@ -811,17 +809,21 @@
     }
   }
 
-  function persistStudentAttempts(studentId) {
-    const sid = studentId || state.activeStudentId || "STU-101";
-    const payload = {
-      studentId: sid,
-      a11: state.a11,
-      a12: state.a12,
-      updatedAt: Date.now()
-    };
-    state.attemptsByStudent[sid] = payload;
-    if (window.__pmcFirebase && typeof window.__pmcFirebase.saveStudentAttempts === "function") {
-      window.__pmcFirebase.saveStudentAttempts(sid, payload).catch(() => {});
+  function persistStudentAttempt(cls, testId, result) {
+    const stuId = state.activeStudentId || "STU-101";
+    const key = `${stuId}_${cls}_${testId}`;
+    state.allAttempts[key] = Object.assign({}, result, { studentId: stuId, cls, testId });
+    writeStore(cls === "11" ? KEY_A11 : KEY_A12, state.a11);
+
+    if (window.__pmcFirebase && typeof window.__pmcFirebase.saveAttempt === "function") {
+      window.__pmcFirebase.saveAttempt(key, {
+        studentId: stuId,
+        cls,
+        testId,
+        result,
+        uid: state.userMeta?.uid || "guest",
+        updatedAt: Date.now()
+      }).catch(() => {});
     }
   }
 
@@ -845,43 +847,68 @@
     render();
   };
 
-  window.applyCloudAttempts = function(attemptsMap) {
-    state.attemptsByStudent = attemptsMap || {};
-    const focusId = state.role === "parent" ? state.parentSelectedStudentId : state.activeStudentId;
-    const mine = state.attemptsByStudent[focusId];
-    if (mine) {
-      state.a11 = Object.assign({}, mine.a11 || {});
-      state.a12 = Object.assign({}, mine.a12 || {});
+  window.applyCloudAttempts = function(attemptsList) {
+    const map = {};
+    const myId = state.role === "parent" ? state.parentSelectedStudentId : state.activeStudentId;
+    const myA11 = {};
+    const myA12 = {};
+
+    (attemptsList || []).forEach(item => {
+      const key = item.id || `${item.studentId}_${item.cls}_${item.testId}`;
+      map[key] = item;
+      if (item.studentId === myId && item.result) {
+        if (String(item.cls) === "11") myA11[item.testId] = item.result;
+        if (String(item.cls) === "12") myA12[item.testId] = item.result;
+      }
+    });
+
+    state.allAttempts = map;
+    if (myId) {
+      state.a11 = myA11;
+      state.a12 = myA12;
       writeStore(KEY_A11, state.a11);
       writeStore(KEY_A12, state.a12);
     }
     render();
   };
 
-  window.onFirebaseAuthChange = function(user, profile) {
-    state.authUser = user || null;
-    state.userProfile = profile || null;
-    if (!user) {
-      state.role = null;
-      state.sessionLabel = "";
-      state.parentLockedStudentId = null;
-      writeStore(KEY_ROLE, null);
-      render();
-      return;
-    }
-    const role = (profile && profile.role) || state.role || "student";
+  window.onFirebaseAuthChanged = function(fbUser, profileDoc) {
+    state.authReady = true;
+    if (!fbUser) return;
+
+    const email = (fbUser.email || "").toLowerCase();
+    const role =
+      profileDoc?.role ||
+      (email.includes("admin") ? "admin" :
+       email.includes("teacher") ? "teacher" :
+       email.includes("parent") ? "parent" : "student");
+
+    const matchedStudent =
+      state.students.find(s => (s.email || "").toLowerCase() === email) ||
+      state.students.find(s => s.id === profileDoc?.studentId) ||
+      state.students[0];
+
     state.role = role;
+    state.userMeta = {
+      uid: fbUser.uid,
+      email: fbUser.email || "",
+      studentId: matchedStudent?.id || "STU-101",
+      lockedStudentId: role === "parent" ? (profileDoc?.studentId || matchedStudent?.id || null) : null
+    };
+    writeStore(KEY_USER_META, state.userMeta);
     writeStore(KEY_ROLE, role);
-    if (profile && profile.studentId) {
-      state.activeStudentId = profile.studentId;
-      state.parentSelectedStudentId = profile.studentId;
-      if (role === "parent") state.parentLockedStudentId = profile.studentId;
-    }
-    state.sessionLabel = `${ROLE_LABELS[role] || role} • ${user.email || ""}`;
-    const mine = state.attemptsByStudent[state.activeStudentId];
-    if (mine) {
-      state.a11 = Object.assign({}, mine.a11 || {});
-      state.a12 = Object.assign({}, mine.a12 || {});
+
+    if (role === "parent") {
+      state.parentLockedStudentId = state.userMeta.lockedStudentId;
+      state.parentSelectedStudentId = state.userMeta.lockedStudentId || matchedStudent?.id || "STU-101";
+      const child = state.students.find(s => s.id === state.parentSelectedStudentId);
+      state.leaderboardClass = child?.cls || "ALL";
+      state.sessionLabel = `Parent • ${child?.name || fbUser.email}`;
+    } else if (role === "student") {
+      state.activeStudentId = matchedStudent?.id || "STU-101";
+      state.sessionLabel = `${matchedStudent?.name || fbUser.email}`;
+    } else {
+      state.sessionLabel = `${ROLE_LABELS[role]} (${fbUser.email})`;
     }
     render();
   };
@@ -955,72 +982,67 @@
   async function submitLogin(e) {
     e.preventDefault();
     const role = state.loginRole;
-    if (!role) return;
+    if (!role || state.loginBusy) return;
     const email = (document.getElementById("loginEmail")?.value || "").trim();
     const pass = (document.getElementById("loginPass")?.value || "").trim();
-    const studentId = (document.getElementById("loginStudentId")?.value || "STU-101").trim();
     const errEl = document.getElementById("loginErr");
 
-    if (!window.__pmcFirebase || typeof window.__pmcFirebase.loginWithRole !== "function") {
-      if (errEl) errEl.textContent = "Firebase Auth अभी लोड नहीं हुआ है। पेज रिफ्रेश करें।";
-      return;
-    }
-
-    state.authBusy = true;
+    state.loginBusy = true;
     renderModal();
+
     try {
-      await window.__pmcFirebase.loginWithRole(role, email, pass, studentId);
-      state.role = role;
-      writeStore(KEY_ROLE, role);
-      if (role === "parent" || role === "student") {
-        state.activeStudentId = studentId;
-        state.parentSelectedStudentId = studentId;
-        if (role === "parent") state.parentLockedStudentId = studentId;
+      if (!window.__pmcFirebase || typeof window.__pmcFirebase.signIn !== "function") {
+        throw new Error("Firebase Auth SDK load नहीं हो पाया।");
       }
+      const authRes = await window.__pmcFirebase.signIn(email, pass, role);
+      const user = authRes.user;
+      const profile = authRes.profile || { role };
+
+      if (profile.role && profile.role !== role && !(isStaffRole(role) && isStaffRole(profile.role))) {
+        throw new Error(`यह अकाउंट ${profile.role.toUpperCase()} के लिए रजिस्टर्ड है, ${role.toUpperCase()} के लिए नहीं।`);
+      }
+
+      window.onFirebaseAuthChanged(user, Object.assign({}, profile, { role }));
       closeModal();
-      render();
-      showToast(`Logged in: ${ROLE_LABELS[role]}`);
+      showToast(`Logged in: ${state.sessionLabel}`);
     } catch (err) {
       if (errEl) errEl.textContent = err?.message || "Invalid Email or Password.";
     } finally {
-      state.authBusy = false;
+      state.loginBusy = false;
       renderModal();
     }
   }
 
   async function logout() {
     clearInterval(state.timerId);
-    if (window.__pmcFirebase && typeof window.__pmcFirebase.logout === "function") {
-      await window.__pmcFirebase.logout().catch(() => {});
-    }
     state.role = null;
-    state.authUser = null;
-    state.userProfile = null;
     state.sessionLabel = "";
     state.parentLockedStudentId = null;
     writeStore(KEY_ROLE, null);
+    writeStore(KEY_USER_META, null);
+    if (window.__pmcFirebase && typeof window.__pmcFirebase.signOutUser === "function") {
+      try { await window.__pmcFirebase.signOutUser(); } catch (_) {}
+    }
     closeModal();
     render();
     showToast("Logged out");
   }
 
   function toggleUnlock(cls, id, open) {
-    if (!isStaffRole()) return;
     const map = getUnlockMap(cls);
     map[id] = !!open;
     persistSharedState();
     render();
-    showToast(`Class ${cls}th T${String(id).padStart(2, "0")} ${open ? "Unlocked" : "Locked"}`);
+    showToast(`Class ${cls}th T${String(id).padStart(2, "0")} ${open ? "Unlocked" : "Locked"} (Live)`);
   }
 
   function setBulkUnlock(cls, open) {
-    if (!isStaffRole()) return;
     const tests = cls === "11" ? TESTS_11 : TESTS_12;
     const map = getUnlockMap(cls);
     tests.forEach(t => { map[t.id] = !!open; });
     persistSharedState();
     render();
-    showToast(`Class ${cls}th all 25 tests ${open ? "Unlocked" : "Locked"}`);
+    showToast(`Class ${cls}th all 25 tests ${open ? "Unlocked" : "Locked"} (Live)`);
   }
 
   function openInspector(cls, id) {
@@ -1116,7 +1138,7 @@
   function startTest(cls, id) {
     const uMap = getUnlockMap(cls);
     if (!uMap[id]) {
-      showToast("This test is locked by Admin/Teacher.");
+      showToast("यह टेस्ट Admin/Teacher ने लॉक किया हुआ है।");
       return;
     }
     const tests = cls === "11" ? TESTS_11 : TESTS_12;
@@ -1237,8 +1259,7 @@
 
     const aMap = getAttemptMap(t.cls);
     aMap[t.id] = result;
-    writeStore(t.cls === "11" ? KEY_A11 : KEY_A12, aMap);
-    persistStudentAttempts(state.activeStudentId);
+    persistStudentAttempt(t.cls, t.id, result);
 
     state.answers = selectedAnswers;
     state.draftAnswer = undefined;
@@ -1253,30 +1274,32 @@
 
   function addStudent(e) {
     e.preventDefault();
-    if (!isStaffRole()) return;
     const nameEl = document.getElementById("newStuName");
     const clsEl = document.getElementById("newStuClass");
+    const emailEl = document.getElementById("newStuEmail");
     const name = (nameEl?.value || "").trim();
     if (!name) return;
     const id = `STU-${101 + state.students.length}`;
-    state.students.push({ id, name, cls: clsEl?.value || "12", phone: "" });
+    const email = (emailEl?.value || "").trim();
+    state.students.push({ id, name, cls: clsEl?.value || "12", email });
     persistSharedState();
     if (nameEl) nameEl.value = "";
+    if (emailEl) emailEl.value = "";
     render();
     showToast(`Added ${name} (${id})`);
   }
 
   function removeStudent(id) {
-    if (!isStaffRole()) return;
     if (state.students.length <= 1) return showToast("At least 1 student must remain.");
     state.students = state.students.filter(s => s.id !== id);
     persistSharedState();
+    if (state.parentSelectedStudentId === id) state.parentSelectedStudentId = state.students[0]?.id || "STU-101";
+    if (state.activeStudentId === id) state.activeStudentId = state.students[0]?.id || "STU-101";
     render();
     showToast("Student removed");
   }
 
   function setAttendance(stuId, status) {
-    if (!isStaffRole()) return;
     const day = Object.assign({}, state.attendance[state.attendanceDate] || {});
     day[stuId] = status;
     state.attendance[state.attendanceDate] = day;
@@ -1285,7 +1308,6 @@
   }
 
   function markAllAttendance(status) {
-    if (!isStaffRole()) return;
     const day = {};
     state.students.forEach(s => { day[s.id] = status; });
     state.attendance[state.attendanceDate] = day;
@@ -1295,7 +1317,6 @@
   }
 
   function resetDemoData() {
-    if (state.role !== "admin") return showToast("Only Admin can reset data.");
     state.u11 = defaultLockMap(TESTS_11);
     state.u12 = defaultLockMap(TESTS_12);
     state.a11 = {};
@@ -1311,7 +1332,7 @@
 
   function getLeaderboardRows() {
     const isParent = state.role === "parent";
-    const staff = isStaffRole();
+    const isStaff = isStaffRole(state.role);
     const focusId = isParent ? state.parentSelectedStudentId : state.activeStudentId;
     const focusStudent = state.students.find(s => s.id === focusId);
     const clsFilter = (isParent && state.parentLockedStudentId && focusStudent)
@@ -1319,34 +1340,30 @@
       : (state.leaderboardClass || "ALL");
     const testKey = state.leaderboardTest || "OVERALL";
 
-    const allTests = [
-      ...TESTS_11.map(t => ({ key: `11-${t.id}`, cls: "11", id: t.id, code: t.code })),
-      ...TESTS_12.map(t => ({ key: `12-${t.id}`, cls: "12", id: t.id, code: t.code }))
-    ];
-
-    const getStudentAttempts = (stuId) => {
-      const rec = state.attemptsByStudent[stuId];
-      if (rec) return { a11: rec.a11 || {}, a12: rec.a12 || {} };
-      if (stuId === focusId) return { a11: state.a11 || {}, a12: state.a12 || {} };
-      return { a11: {}, a12: {} };
-    };
+    const attemptsByStudent = {};
+    Object.values(state.allAttempts || {}).forEach(rec => {
+      if (!rec || !rec.studentId || !rec.result) return;
+      if (!attemptsByStudent[rec.studentId]) attemptsByStudent[rec.studentId] = [];
+      attemptsByStudent[rec.studentId].push(rec);
+    });
 
     const rows = state.students
       .filter(s => clsFilter === "ALL" || s.cls === clsFilter)
       .map(s => {
         const isFocus = s.id === focusId;
-        const canShowPerformance = staff || isFocus || (!isParent);
-        const stuAtt = getStudentAttempts(s.id);
+        const canShowPerformance = isStaff || !isParent || !state.parentLockedStudentId || isFocus;
+        const stuRecs = canShowPerformance ? (attemptsByStudent[s.id] || []) : [];
 
         if (testKey !== "OVERALL") {
-          const tObj = allTests.find(x => x.key === testKey);
-          const realAtt = canShowPerformance && tObj ? (tObj.cls === "11" ? stuAtt.a11[tObj.id] : stuAtt.a12[tObj.id]) : null;
-          if (realAtt) {
+          const [tCls, tId] = testKey.split("-");
+          const match = stuRecs.find(r => String(r.cls) === tCls && String(r.testId) === tId);
+          if (match?.result) {
+            const r = match.result;
             return {
               id: s.id, name: s.name, cls: s.cls,
-              score: Number(realAtt.score || 0), scoreText: `${realAtt.score} / 100`,
-              accuracy: Number(realAtt.accuracy || 0), accuracyText: `${realAtt.accuracy}%`,
-              testsCount: 1, attemptedLabel: `Attempted (${realAtt.correct}C / ${realAtt.wrong}W)`,
+              score: Number(r.score || 0), scoreText: `${r.score} / 100`,
+              accuracy: Number(r.accuracy || 0), accuracyText: `${r.accuracy}%`,
+              testsCount: 1, attemptedLabel: `Attempted (${r.correct}C / ${r.wrong}W)`,
               isFocus
             };
           }
@@ -1358,21 +1375,15 @@
           };
         }
 
-        const realAttempts = canShowPerformance
-          ? allTests
-              .filter(x => clsFilter === "ALL" || x.cls === clsFilter)
-              .map(x => (x.cls === "11" ? stuAtt.a11[x.id] : stuAtt.a12[x.id]))
-              .filter(Boolean)
-          : [];
-
-        if (realAttempts.length > 0) {
-          const totalScore = realAttempts.reduce((sum, a) => sum + Number(a.score || 0), 0);
-          const avgAcc = Math.round(realAttempts.reduce((sum, a) => sum + Number(a.accuracy || 0), 0) / realAttempts.length);
+        const filteredRecs = stuRecs.filter(r => clsFilter === "ALL" || String(r.cls) === clsFilter);
+        if (filteredRecs.length > 0) {
+          const totalScore = filteredRecs.reduce((sum, r) => sum + Number(r.result.score || 0), 0);
+          const avgAcc = Math.round(filteredRecs.reduce((sum, r) => sum + Number(r.result.accuracy || 0), 0) / filteredRecs.length);
           return {
             id: s.id, name: s.name, cls: s.cls,
-            score: totalScore, scoreText: `${totalScore} / ${realAttempts.length * 100}`,
+            score: totalScore, scoreText: `${totalScore} / ${filteredRecs.length * 100}`,
             accuracy: avgAcc, accuracyText: `${avgAcc}%`,
-            testsCount: realAttempts.length, attemptedLabel: `${realAttempts.length} Test${realAttempts.length > 1 ? "s" : ""}`,
+            testsCount: filteredRecs.length, attemptedLabel: `${filteredRecs.length} Test${filteredRecs.length > 1 ? "s" : ""}`,
             isFocus
           };
         }
@@ -1414,7 +1425,7 @@
         <div class="class-head">
           <div>
             <h2>${lockedClass ? `Class ${lockedClass}th Leaderboard &amp; Rank` : "Live Leaderboard &amp; Rank"}</h2>
-            <div class="muted-light">Synced via Firebase Firestore • Updates automatically after submission</div>
+            <div class="muted-light">Firestore Live Attempts • Updates automatically after submission</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             ${lockedClass ? `
@@ -1465,7 +1476,7 @@
     const syncPill = document.getElementById("syncPill");
     if (!root) return;
 
-    if (syncPill) syncPill.textContent = state.cloudConnected ? "Firebase Live" : "Connecting...";
+    if (syncPill) syncPill.textContent = state.cloudConnected ? "Firebase Live" : "Syncing...";
 
     if (!state.role) {
       if (headerSession) headerSession.style.display = "none";
@@ -1477,8 +1488,8 @@
             <h2 class="landing-title">PMC for IIT JEE</h2>
             <div class="landing-btns">
               <button class="primary landing-btn" onclick="openLogin('student')">Student Login</button>
-              <button class="forest landing-btn" onclick="openLogin('parent')">Parent Login</button>
-              <button class="teacher landing-btn" onclick="openLogin('teacher')">Teacher Login</button>
+              <button class="forest landing-btn" onclick="openLogin('parent')">Parents Login</button>
+              <button class="audit landing-btn" onclick="openLogin('teacher')">Teacher Login</button>
               <button class="ok landing-btn" onclick="openLogin('admin')">Admin Login</button>
             </div>
           </div>
@@ -1490,7 +1501,7 @@
     if (headerSession) headerSession.style.display = "flex";
     if (sessionLabel) sessionLabel.textContent = `${state.role.toUpperCase()} • ${state.sessionLabel || ROLE_LABELS[state.role] || ""}`;
 
-    const isStaff = isStaffRole();
+    const isStaff = isStaffRole(state.role);
     const isParent = state.role === "parent";
 
     const filterTests = (tests, cls) => {
@@ -1588,4 +1599,479 @@
     const parentOptions = state.parentLockedStudentId
       ? state.students.filter(s => s.id === state.parentLockedStudentId)
       : state.students;
-    const selectedStudent = state.students.find(s => s.id === state.parentSelected
+    const selectedStudent = state.students.find(s => s.id === state.parentSelectedStudentId) || parentOptions[0] || state.students[0];
+    const dayAtt = state.attendance[state.attendanceDate] || {};
+
+    const parentCardHtml = isParent && selectedStudent ? `
+      <section class="toolbar-card">
+        <div class="toolbar-row">
+          <div>
+            <strong>${escapeHtml(selectedStudent.name)} (${escapeHtml(selectedStudent.id)} • Class ${escapeHtml(selectedStudent.cls)}th)</strong>
+            <div class="muted-light">Parents Test Report • Live Firestore sync</div>
+          </div>
+          ${state.parentLockedStudentId ? `
+            <span class="badge b-open">Locked: ${escapeHtml(selectedStudent.name)}</span>
+          ` : `
+            <div style="min-width:240px;">
+              <select onchange="state.parentSelectedStudentId=this.value;render();" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:#06231a;color:#fff;">
+                ${parentOptions.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === selectedStudent.id ? "selected" : ""}>${escapeHtml(s.name)} (${escapeHtml(s.id)} • Class ${escapeHtml(s.cls)}th)</option>`).join("")}
+              </select>
+            </div>
+          `}
+        </div>
+      </section>
+    ` : "";
+
+    const staffOpsHtml = isStaff ? `
+      <section class="admin-grid">
+        <div class="class-panel">
+          <div class="class-head">
+            <div>
+              <h2>Students Directory (${state.students.length})</h2>
+              <div class="muted-light">Add / Remove IIT-JEE batch students (Live)</div>
+            </div>
+            ${state.role === "admin" ? `<button class="ghost" onclick="resetDemoData()">Reset Demo</button>` : ""}
+          </div>
+          <form onsubmit="addStudent(event)" style="display:grid;grid-template-columns:1fr 90px 1fr auto;gap:8px;margin-bottom:12px;">
+            <input id="newStuName" class="search-input" placeholder="Student name" required />
+            <select id="newStuClass" class="search-input">
+              <option value="11">11th</option>
+              <option value="12" selected>12th</option>
+            </select>
+            <input id="newStuEmail" class="search-input" placeholder="Email (optional)" />
+            <button class="primary" type="submit">Add</button>
+          </form>
+          <div class="test-list">
+            ${state.students.map(s => `
+              <div class="student-row-card">
+                <div><strong>${escapeHtml(s.name)}</strong> <span class="muted">(${escapeHtml(s.id)} • Class ${escapeHtml(s.cls)}th)</span></div>
+                <button class="danger" onclick="removeStudent('${escapeHtml(s.id)}')">Remove</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="class-panel">
+          <div class="class-head">
+            <div>
+              <h2>Attendance — ${escapeHtml(state.attendanceDate)}</h2>
+              <div class="muted-light">Mark P / A / L (Live Firestore sync)</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <select onchange="state.attendanceDate=this.value;render();" style="padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:#06231a;color:#fff;">
+                ${SCHEDULE_DATES.map(d => `<option value="${escapeHtml(d)}" ${d === state.attendanceDate ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
+              </select>
+              <button class="ok" onclick="markAllAttendance('P')">All Present</button>
+            </div>
+          </div>
+          <div class="test-list">
+            ${state.students.map(s => {
+              const st = dayAtt[s.id] || "";
+              return `
+                <div class="student-row-card">
+                  <div><strong>${escapeHtml(s.name)}</strong> <span class="muted">Class ${escapeHtml(s.cls)}th</span></div>
+                  <div class="att-chip-group">
+                    <button class="att-btn ${st === "P" ? "active-p" : ""}" onclick="setAttendance('${escapeHtml(s.id)}', 'P')">P</button>
+                    <button class="att-btn ${st === "A" ? "active-a" : ""}" onclick="setAttendance('${escapeHtml(s.id)}', 'A')">A</button>
+                    <button class="att-btn ${st === "L" ? "active-l" : ""}" onclick="setAttendance('${escapeHtml(s.id)}', 'L')">L</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </section>
+    ` : "";
+
+    root.innerHTML = `
+      <div class="container">
+        ${isParent ? `
+          ${parentCardHtml}
+          ${renderLeaderboardSection()}
+        ` : `
+          <section class="toolbar-card">
+            <div class="toolbar-row">
+              <div class="chips">
+                ${[
+                  ["ALL", "All Tests"],
+                  ["UNLOCKED", "Unlocked"],
+                  ["LOCKED", "Locked"],
+                  ["ATTEMPTED", "Attempted"],
+                  ["PYQ", "PYQ Mocks"]
+                ].map(([key, label]) => `
+                  <button class="chip ${state.filter === key ? "active" : ""}" onclick="state.filter='${key}';render();">${label}</button>
+                `).join("")}
+              </div>
+              <div style="display:flex;gap:8px;flex:1 1 260px;align-items:center;">
+                <input class="search-input" value="${escapeHtml(state.search)}" oninput="state.search=this.value;render();" placeholder="Search chapter, code (12-T01), date..." />
+                <button class="primary" onclick="openSchedule('ALL')">11th + 12th PDF</button>
+              </div>
+            </div>
+          </section>
+
+          ${renderLeaderboardSection()}
+          ${staffOpsHtml}
+
+          <div class="two-col">
+            ${renderClassPanel("11", TESTS_11)}
+            ${renderClassPanel("12", TESTS_12)}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function renderModal() {
+    const root = document.getElementById("modalRoot");
+    if (!root) return;
+
+    if (state.loginRole) {
+      const role = state.loginRole;
+      root.innerHTML = `
+        <div class="backdrop" onclick="if(event.target===this)closeModal()">
+          <div class="modal narrow">
+            <div class="modal-head">
+              <h3 style="margin:0;">${role.toUpperCase()} Login (Firebase Auth)</h3>
+              <button onclick="closeModal()">Close</button>
+            </div>
+            <form onsubmit="submitLogin(event)">
+              <div class="form-field">
+                <label>Email</label>
+                <input id="loginEmail" type="email" required placeholder="name@pmcjee.in" autocomplete="username" />
+              </div>
+              <div class="form-field">
+                <label>Password</label>
+                <input id="loginPass" type="password" required placeholder="Enter password" autocomplete="current-password" />
+              </div>
+              <div id="loginErr" style="color:var(--err);font-size:0.84rem;font-weight:700;margin-top:8px;min-height:18px;"></div>
+              <div style="display:flex;gap:8px;margin-top:12px;">
+                <button class="primary" style="flex:1;" type="submit" ${state.loginBusy ? "disabled" : ""}>${state.loginBusy ? "Signing in..." : "Login"}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (state.scheduleClass) {
+      const cls = state.scheduleClass;
+      const sections = cls === "ALL" ? [["11", TESTS_11], ["12", TESTS_12]] : [[cls, cls === "11" ? TESTS_11 : TESTS_12]];
+      root.innerHTML = `
+        <div class="backdrop" onclick="if(event.target===this)closeModal()">
+          <div class="modal">
+            <div class="modal-head">
+              <div>
+                <h3 style="margin:0;">${cls === "ALL" ? "Class 11th & 12th Combined Schedule" : `Class ${cls}th Test Series Schedule`}</h3>
+                <div class="muted">25 Tests • 27 Dec – 19 Jan • 60 Minutes • +4 / −1</div>
+              </div>
+              <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary" onclick="downloadScheduleHtml('${escapeHtml(cls)}')">Download / Save PDF</button>
+                <button class="audit" onclick="printSchedule()">Print</button>
+                <button onclick="closeModal()">Close</button>
+              </div>
+            </div>
+            ${sections.map(([c, list]) => `
+              <h4 style="margin:14px 0 8px;">Class ${c}th Mathematics</h4>
+              <div style="overflow-x:auto;">
+                <table class="sched-table">
+                  <thead><tr><th>Code</th><th>Date</th><th>Session</th><th>Level</th><th>Chapters / PYQ Mix</th></tr></thead>
+                  <tbody>
+                    ${list.map(t => `
+                      <tr>
+                        <td><strong>${escapeHtml(t.code)}</strong></td>
+                        <td>${escapeHtml(t.date)}</td>
+                        <td>${escapeHtml(t.session)}</td>
+                        <td>${escapeHtml(t.level)}</td>
+                        <td>${escapeHtml(t.chapters)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (state.inspectTest) {
+      const t = state.inspectTest;
+      const qs = buildQuestions(t);
+      const prof = getLevelProfile(t.level, t.id);
+      root.innerHTML = `
+        <div class="backdrop" onclick="if(event.target===this)closeModal()">
+          <div class="modal">
+            <div class="modal-head">
+              <div>
+                <h3 style="margin:0;">Audit — ${escapeHtml(t.code)} (${escapeHtml(t.date)})</h3>
+                <div class="muted">${escapeHtml(t.chapters)} • ${escapeHtml(prof.benchmark)}</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="audit" onclick="state.inspectShowSol=!state.inspectShowSol;renderModal();">${state.inspectShowSol ? "Hide Solutions" : "Show Solutions"}</button>
+                <button onclick="closeModal()">Close</button>
+              </div>
+            </div>
+            ${qs.map(q => `
+              <div class="q-card">
+                <div style="font-weight:700;margin-bottom:6px;">${escapeHtml(q.text)}</div>
+                <div class="cbt-math-box" data-display="true" data-math="${escapeHtml(q.math)}">${escapeHtml(q.math)}</div>
+                <div class="muted">Answer: <strong>(${String.fromCharCode(65 + q.ans)})</strong></div>
+                ${state.inspectShowSol ? `<div style="margin-top:6px;font-size:0.86rem;"><strong>Solution:</strong> <span data-math="${escapeHtml(q.sol)}">${escapeHtml(q.sol)}</span></div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      renderMath(root);
+      return;
+    }
+
+    if (state.activeTest) {
+      const t = state.activeTest;
+      const qs = buildQuestions(t);
+      const q = qs[state.currentQIndex] || qs[0];
+      const r = state.result;
+      const currentAns = state.draftAnswer !== undefined ? state.draftAnswer : state.answers[q.id];
+      const answeredCount = Object.keys(state.answers).length;
+      const reviewCount = Object.values(state.review).filter(Boolean).length;
+      const visitedCount = Object.keys(state.visited).length;
+      const notVisitedCount = Math.max(0, 25 - visitedCount);
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+      const s = String(state.secondsLeft % 60).padStart(2, "0");
+
+      const statusOf = (id) => {
+        const isAns = state.answers[id] !== undefined;
+        const isRev = !!state.review[id];
+        if (isAns && isRev) return "answered-review";
+        if (isRev) return "review";
+        if (isAns) return "answered";
+        if (state.visited[id]) return "visited";
+        return "";
+      };
+
+      const matchesFilter = (item) => {
+        if (!r || state.reviewFilter === "ALL") return true;
+        const picked = r.selectedAnswers?.[item.id];
+        if (state.reviewFilter === "CORRECT") return picked === item.ans;
+        if (state.reviewFilter === "WRONG") return picked !== undefined && picked !== item.ans;
+        if (state.reviewFilter === "SKIPPED") return picked === undefined;
+        return true;
+      };
+
+      const reviewQuestions = qs.filter(matchesFilter);
+
+      root.innerHTML = `
+        <div class="backdrop" id="runnerModal">
+          <div class="modal">
+            <div class="modal-head">
+              <div>
+                <h3 style="margin:0;">${escapeHtml(t.code)} • ${escapeHtml(t.chapters)}</h3>
+                <div class="muted">${r ? "Attempted Test — Accuracy & Solution Review" : "JEE Main CBT Mode • 25 Questions • +4 / −1"}</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                ${!r ? `<span class="timer" id="runnerTimer">${m}:${s}</span>` : `<span class="badge b-open">Accuracy ${r.accuracy}%</span>`}
+                <button onclick="closeModal()">Exit</button>
+              </div>
+            </div>
+
+            ${r ? `
+              <div class="stats-row">
+                <div class="stat-box"><strong>${r.score} / 100</strong><span class="muted">Score</span></div>
+                <div class="stat-box"><strong>${r.accuracy}%</strong><span class="muted">Accuracy</span></div>
+                <div class="stat-box"><strong>${r.correct}</strong><span class="muted">Correct (+4)</span></div>
+                <div class="stat-box"><strong>${r.wrong}</strong><span class="muted">Wrong (−1)</span></div>
+                <div class="stat-box"><strong>${r.skipped}</strong><span class="muted">Skipped</span></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+                ${[["ALL", "All (25)"], ["WRONG", "Wrong"], ["CORRECT", "Correct"], ["SKIPPED", "Skipped"]].map(([k, lbl]) => `
+                  <button class="chip ${state.reviewFilter === k ? "active" : ""}" style="color:var(--ink);border-color:var(--border);" onclick="state.reviewFilter='${k}';renderModal();">${lbl}</button>
+                `).join("")}
+              </div>
+              ${reviewQuestions.length ? reviewQuestions.map(item => {
+                const picked = r.selectedAnswers?.[item.id];
+                const isCorrect = picked === item.ans;
+                const isSkipped = picked === undefined;
+                return `
+                  <div class="q-card">
+                    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                      <strong>${escapeHtml(item.text)}</strong>
+                      <span class="badge ${isSkipped ? "b-l3" : isCorrect ? "b-open" : "b-lock"}">${isSkipped ? "Skipped (0)" : isCorrect ? "Correct (+4)" : "Wrong (−1)"}</span>
+                    </div>
+                    <div class="cbt-math-box" data-display="true" data-math="${escapeHtml(item.math)}">${escapeHtml(item.math)}</div>
+                    <div class="muted">Your Answer: <strong>${picked !== undefined ? `(${String.fromCharCode(65 + picked)})` : "Not Attempted"}</strong> • Correct Answer: <strong>(${String.fromCharCode(65 + item.ans)})</strong></div>
+                    <div style="margin-top:6px;font-size:0.86rem;"><strong>Solution:</strong> <span data-math="${escapeHtml(item.sol)}">${escapeHtml(item.sol)}</span></div>
+                  </div>
+                `;
+              }).join("") : `<div class="muted" style="padding:12px;">No questions in this filter.</div>`}
+            ` : `
+              ${state.confirmSubmit ? `
+                <div class="confirm-box">
+                  <div><strong>Submit ${escapeHtml(t.code)}?</strong> Answered: ${answeredCount}/25 • Marked for Review: ${reviewCount}</div>
+                  <div style="display:flex;gap:8px;">
+                    <button class="ok" onclick="finalizeSubmit()">Confirm Submit</button>
+                    <button onclick="state.confirmSubmit=false;renderModal();">Cancel</button>
+                  </div>
+                </div>
+              ` : ""}
+
+              <div class="cbt-shell">
+                <div class="cbt-main">
+                  <div class="cbt-q-head">
+                    <span>Question ${q.id} of 25</span>
+                    <span>Marks: +4 / −1</span>
+                  </div>
+                  <div class="cbt-q-body">
+                    <p class="cbt-q-text">${escapeHtml(q.text)}</p>
+                    <div class="cbt-math-box" data-display="true" data-math="${escapeHtml(q.math)}">${escapeHtml(q.math)}</div>
+                    <div class="cbt-opts">
+                      ${q.opts.map((opt, idx) => `
+                        <label class="cbt-opt ${currentAns === idx ? "selected" : ""}">
+                          <input type="radio" name="cbtOpt" ${currentAns === idx ? "checked" : ""} onchange="state.draftAnswer=${idx};renderModal();" />
+                          <span><strong>(${String.fromCharCode(65 + idx)})</strong> <span data-math="${escapeHtml(opt)}">${escapeHtml(opt)}</span></span>
+                        </label>
+                      `).join("")}
+                    </div>
+                  </div>
+                  <div class="cbt-footer">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button ${state.currentQIndex === 0 ? "disabled" : ""} onclick="goToQuestion(${state.currentQIndex - 1})">Previous</button>
+                      <button onclick="clearCurrentResponse()">Clear Response</button>
+                      <button class="audit" onclick="markForReviewAndNext()">Mark for Review &amp; Next</button>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="primary" onclick="saveAndNext()">Save &amp; Next</button>
+                      <button class="ok" onclick="state.confirmSubmit=true;renderModal();">Submit Test</button>
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="cbt-palette">
+                  <p class="cbt-palette-title">Question Palette (1–25)</p>
+                  <div class="cbt-grid">
+                    ${qs.map((item, idx) => `
+                      <button class="q-num-btn ${statusOf(item.id)} ${idx === state.currentQIndex ? "current" : ""}" onclick="goToQuestion(${idx})">${item.id}</button>
+                    `).join("")}
+                  </div>
+                  <div class="cbt-legend">
+                    <span><i class="leg-dot" style="background:#d1fae5;border-color:#047857;"></i>Answered (${answeredCount})</span>
+                    <span><i class="leg-dot" style="background:#ede9fe;border-color:#7c3aed;"></i>Review (${reviewCount})</span>
+                    <span><i class="leg-dot" style="background:#fee2e2;border-color:#ef4444;"></i>Not Ans (${Math.max(0, visitedCount - answeredCount)})</span>
+                    <span><i class="leg-dot" style="background:#ffffff;"></i>Not Visited (${notVisitedCount})</span>
+                  </div>
+                </aside>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+      renderMath(root);
+      return;
+    }
+
+    root.innerHTML = "";
+  }
+
+  render();
+  renderModal();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9NA03JUdS9bpQy0vFV_9pMQeMtlqwpQc",
+      authDomain: "pmc-for-iit-jee-test-app.firebaseapp.com",
+      projectId: "pmc-for-iit-jee-test-app",
+      storageBucket: "pmc-for-iit-jee-test-app.firebasestorage.app",
+      messagingSenderId: "237401483240",
+      appId: "1:237401483240:web:137e1d6484e50bfe48e65d",
+      measurementId: "G-0WTFWN9DS1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
+
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const sharedDocRef = doc(db, "pmc_state", "live");
+    const attemptsColRef = collection(db, "pmc_attempts");
+
+    async function fetchUserProfile(user, fallbackRole) {
+      try {
+        const snap = await getDoc(doc(db, "pmc_users", user.uid));
+        if (snap.exists()) return snap.data();
+      } catch (_) {}
+      return { role: fallbackRole || "student" };
+    }
+
+    window.__pmcFirebase = {
+      signIn: async (email, password, requestedRole) => {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const profile = await fetchUserProfile(cred.user, requestedRole);
+        if (!profile.role && requestedRole) {
+          await setDoc(doc(db, "pmc_users", cred.user.uid), {
+            email: cred.user.email,
+            role: requestedRole,
+            updatedAt: Date.now()
+          }, { merge: true });
+          profile.role = requestedRole;
+        }
+        return { user: cred.user, profile };
+      },
+      signOutUser: async () => {
+        await signOut(auth);
+      },
+      saveShared: async (payload) => {
+        await setDoc(sharedDocRef, { ...payload, updatedAt: Date.now() }, { merge: true });
+      },
+      saveAttempt: async (docId, payload) => {
+        await setDoc(doc(db, "pmc_attempts", docId), payload, { merge: true });
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const profile = await fetchUserProfile(user, null);
+        window.onFirebaseAuthChanged(user, profile);
+      }
+    });
+
+    onSnapshot(
+      sharedDocRef,
+      (snap) => {
+        window.applyCloudState(snap.exists() ? snap.data() : null, true);
+      },
+      () => {
+        window.applyCloudState(null, false);
+      }
+    );
+
+    onSnapshot(
+      attemptsColRef,
+      (snap) => {
+        const items = [];
+        snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+        window.applyCloudAttempts(items);
+      },
+      () => {}
+    );
+  </script>
+</body>
+</html>
