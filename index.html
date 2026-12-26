@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -571,10 +571,10 @@
     try {
       if (val === null || val === undefined) {
         memoryStore.delete(key);
-       setDoc(doc(db, "store", key), { value: null });
+        window.localStorage.removeItem(key);
       } else {
         memoryStore.set(key, val);
-        setDoc(doc(db, "store", key), { value: val });
+        window.localStorage.setItem(key, JSON.stringify(val));
       }
     } catch (_) {
       if (val === null || val === undefined) memoryStore.delete(key);
@@ -1215,7 +1215,6 @@
     day[stuId] = status;
     state.attendance[state.attendanceDate] = day;
     writeStore(KEY_ATTENDANCE, state.attendance);
-    await setDoc(doc(db, "store", KEY_ATTENDANCE), state.attendance);
     render();
   }
 
@@ -1223,7 +1222,6 @@
     const day = {};
     state.students.forEach(s => { day[s.id] = status; });
     state.attendance[state.attendanceDate] = day;
-    await setDoc(doc(db, "store", KEY_ATTENDANCE), state.attendance);
     writeStore(KEY_ATTENDANCE, state.attendance);
     render();
     showToast(`Marked all students ${status} for ${state.attendanceDate}`);
@@ -1928,7 +1926,6 @@
 <script type="module">
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
@@ -1947,8 +1944,6 @@ import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/f
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-  onSnapshot(doc(db, "store", "testStatus"), (docSnap) => {});
   const analytics = getAnalytics(app);
 </script></body>
 </html>
