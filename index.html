@@ -616,7 +616,7 @@
         saveShared: (payload) => setDoc(sharedRef, { ...payload, updatedAt: Date.now() }, { merge: true }),
         saveAttempt: (id, payload) => setDoc(doc(db, "pmc_attempts", id), payload, { merge: true })
       };
-     onSnapshot(doc(db, 'TESTS', 'PMC FOR IIT-JEE TEST SERIES'), snap => window.app().cloudState(snap.exists() ? snap.data() : null, true), (err) => { console.error('Error syncing test state:', err); }.
+     onSnapshot(doc(db, 'TESTS', 'PMC FOR IIT-JEE TEST SERIES'), (snap) => { window.app().cloudState(snap.exists() ? snap.data() : null, true); }, (err) => { console.error(err); });
       onSnapshot(attemptsRef, snap => { const arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() })); window.applyCloudAttempts(arr); }, () => {});
     } catch (_) {
       window.applyCloudState(null, false);
