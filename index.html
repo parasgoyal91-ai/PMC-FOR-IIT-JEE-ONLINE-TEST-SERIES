@@ -1215,6 +1215,7 @@
     day[stuId] = status;
     state.attendance[state.attendanceDate] = day;
     writeStore(KEY_ATTENDANCE, state.attendance);
+    await setDoc(doc(db, "store", KEY_ATTENDANCE), state.attendance);
     render();
   }
 
@@ -1222,6 +1223,7 @@
     const day = {};
     state.students.forEach(s => { day[s.id] = status; });
     state.attendance[state.attendanceDate] = day;
+    await setDoc(doc(db, "store", KEY_ATTENDANCE), state.attendance);
     writeStore(KEY_ATTENDANCE, state.attendance);
     render();
     showToast(`Marked all students ${status} for ${state.attendanceDate}`);
