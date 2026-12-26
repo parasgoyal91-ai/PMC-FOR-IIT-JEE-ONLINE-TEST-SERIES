@@ -277,6 +277,7 @@
     state.cloudConnected = !!connected;
     if (data) {
       if (data.u11) state.u11 = { ...defaultLocks(), ...data.u11 };
+      if (data.tests) state.tests = data.tests;
       if (data.u12) state.u12 = { ...defaultLocks(), ...data.u12 };
       if (Array.isArray(data.students) && data.students.length) state.students = data.students;
       if (data.attendance) state.attendance = data.attendance;
