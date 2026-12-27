@@ -32,6 +32,7 @@
     button.forest { background: var(--card-dark); color: #ecfdf5; border-color: var(--emerald); }
     button.ok { background: var(--emerald-deep); color: #ffffff; border-color: var(--emerald); }
     button.danger { background: var(--err); color: #ffffff; border-color: var(--err); }
+    button.audit { background: var(--emerald-soft); color: var(--ink); border-color: var(--emerald); }
     button.ghost { background: rgba(255, 255, 255, 0.12); color: #ecfdf5; border-color: rgba(167, 243, 208, 0.35); }
     .landing-wrap { min-height: calc(100vh - 76px); display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: radial-gradient(circle at top, #0b3b2c 0%, #06231a 72%); }
     .landing-card { width: 100%; max-width: 520px; background: var(--card-dark); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 22px; padding: 34px 26px; text-align: center; box-shadow: var(--shadow); color: var(--ink-light); }
@@ -98,6 +99,9 @@
     .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .stat-box { border: 1px solid var(--border); background: var(--emerald-soft); border-radius: 12px; padding: 10px; text-align: center; }
     .q-card { border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--surface-mint); }
+    .audit-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+    .audit-opt { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-soft); background: #fff; font-size: 0.86rem; }
+    .audit-opt.correct { border-color: var(--emerald-deep); background: var(--ok-bg); font-weight: 700; }
     .toast { position: fixed; bottom: 18px; right: 18px; background: var(--card-dark); color: #ecfdf5; border: 1px solid var(--emerald); padding: 11px 16px; border-radius: 11px; font-size: 0.86rem; font-weight: 700; z-index: 100; }
   </style>
 </head>
@@ -125,7 +129,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // अपना Firebase Config यहाँ पेस्ट करें:
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -166,84 +169,3 @@
   const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const readStore = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
   const writeStore = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
-  const norm = s => String(s ?? "").trim().toLowerCase();
-
-  function renderMath(container) {
-    if (!container || !window.katex) return;
-    container.querySelectorAll("[data-math]").forEach(el => {
-      try {
-        window.katex.render(el.getAttribute("data-math") || "", el, { throwOnError: false, displayMode: el.getAttribute("data-display") === "true" });
-      } catch (_) {}
-    });
-  }
-
-  const KEY_ROLE = "pmc_v7_role";
-  const KEY_U11 = "pmc_v7_u11";
-  const KEY_U12 = "pmc_v7_u12";
-  const KEY_STUDENTS = "pmc_v7_students";
-  const KEY_ATTENDANCE = "pmc_v7_attendance";
-  const KEY_ATTEMPTS = "pmc_v7_attempts";
-
-  const CREDS = {
-    admin:   { users: ["parasgoyal91"], passes: ["omspmcforiitjee786"], label: "Admin Control" },
-    student: { users: ["student"],      passes: ["jee@2026"],           label: "Student Portal" },
-    parent:  { users: ["parent"],       passes: ["parent@2026"],        label: "Parent Portal" }
-  };
-
-  const DATES = [
-    ["27 Dec","FN"],["28 Dec","FN"],["29 Dec","FN"],["30 Dec","FN"],["31 Dec","FN"],
-    ["01 Jan","FN"],["02 Jan","FN"],["03 Jan","FN"],["04 Jan","FN"],["05 Jan","FN"],
-    ["06 Jan","FN"],["07 Jan","FN"],["08 Jan","FN"],["09 Jan","FN"],["10 Jan","FN"],
-    ["11 Jan","FN"],["12 Jan","FN"],["13 Jan","FN"],["14 Jan","FN"],["15 Jan","FN"],
-    ["16 Jan","FN"],["17 Jan","FN"],["18 Jan","FN"],["19 Jan","FN"],["19 Jan","AN"]
-  ];
-
-  const COMBOS_11 = [
-    { level:"Level 1", chapters:"Sets, Relations & Functions + Complex Numbers + Quadratic Equations" },
-    { level:"Level 1", chapters:"Sequences & Series + Binomial Theorem + Permutations & Combinations" },
-    { level:"Level 1", chapters:"Straight Lines + Circles + Parabola" },
-    { level:"Level 1", chapters:"Ellipse + Hyperbola + Limits & Derivatives" },
-    { level:"Level 1", chapters:"Statistics + Permutations & Combinations (11th) + Trigonometric Functions" },
-    { level:"Level 2", chapters:"Complex Numbers + Quadratic Equations + Sequences & Series" },
-    { level:"Level 2", chapters:"Binomial Theorem + Permutations & Combinations + Straight Lines" },
-    { level:"Level 2", chapters:"Circles + Parabola + Ellipse" },
-    { level:"Level 2", chapters:"Ellipse + Hyperbola + Limits & Derivatives" },
-    { level:"Level 2", chapters:"Trigonometric Functions + Straight Lines + Circles" },
-    { level:"Level 3", chapters:"Quadratic Equations + Sequences & Series + Binomial Theorem" },
-    { level:"Level 3", chapters:"Permutations & Combinations + Complex Numbers + Limits" },
-    { level:"Level 3", chapters:"Straight Lines + Circles + Conic Sections Mix" },
-    { level:"Level 3", chapters:"Parabola + Ellipse + Hyperbola" },
-    { level:"Level 3", chapters:"Limits & Derivatives + Algebra Combo + Statistics" }
-  ];
-
-  const COMBOS_12 = [
-    { level:"Level 1", chapters:"Relations & Functions + Inverse Trig + Matrices" },
-    { level:"Level 1", chapters:"Determinants + Continuity & Differentiability + AOD" },
-    { level:"Level 1", chapters:"Integrals + Area Under Curves + Differential Equations" },
-    { level:"Level 1", chapters:"Vectors + 3D Geometry + Probability" },
-    { level:"Level 1", chapters:"Matrices + AOD + Probability" },
-    { level:"Level 2", chapters:"Relations & Functions + Matrices + Determinants" },
-    { level:"Level 2", chapters:"Inverse Trig + Continuity & Differentiability + AOD" },
-    { level:"Level 2", chapters:"AOD + Integrals + Differential Equations" },
-    { level:"Level 2", chapters:"Area Under Curves + Vectors + 3D Geometry" },
-    { level:"Level 2", chapters:"Determinants + Definite Integrals + Probability" },
-    { level:"Level 3", chapters:"Relations & Functions + Inverse Trig + AOD" },
-    { level:"Level 3", chapters:"Matrices + Determinants + Differential Equations" },
-    { level:"Level 3", chapters:"AOD + Definite Integrals + Area Under Curves" },
-    { level:"Level 3", chapters:"Integrals + Differential Equations + Vectors" },
-    { level:"Level 3", chapters:"Vectors + 3D Geometry + Probability" }
-  ];
-
-  const makeTests = (cls, combos) => Array.from({ length: 25 }, (_, i) => {
-    const [date, session] = DATES[i];
-    const meta = i >= 15 ? { level: "PYQ Mock", chapters: `JEE Main PYQ Full Class-${cls}th Maths Mix (Set ${String.fromCharCode(65 + i - 15)})` } : combos[i];
-    return { id: i + 1, cls, code: `${cls}-T${String(i + 1).padStart(2, "0")}`, date, session, ...meta };
-  });
-
-  const TESTS_11 = makeTests("11", COMBOS_11);
-  const TESTS_12 = makeTests("12", COMBOS_12);
-
-  const BANK_11 = [
-    { q:"If z satisfies |z - 2 - 3i| = 2, max |z + 1 - i| =", math:"|z-(2+3i)|=2 \\Rightarrow \\max|z+1-i|", opts:["\\sqrt{26}+2","\\sqrt{29}+2","5+\\sqrt{2}","7"], ans:0, sol:"2+\\sqrt{26}" },
-    { q:"Real roots of x^2 - 5|x| + 6 = 0:", math:"x^2-5|x|+6=0", opts:["2","3","4","0"], ans:2, sol:"x \\in \\{-3,-2,2,3\\}" },
-    { q:"S_n for a_n = 2n + 3^n:", math:"S_n = \\sum_{k=1}^{n} (2k + 3^k)", opts:["n(n+1)+\\frac{3}{2}(3^n-1)","n(n+2)+\\frac{3}{2}(3
