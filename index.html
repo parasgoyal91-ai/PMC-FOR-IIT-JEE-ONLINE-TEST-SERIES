@@ -1,61 +1,1668 @@
-<script>
-  // ... बाकी कोड पहले जैसा ही ...
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMC for IIT JEE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #06231a;
+      --card-dark: #0b3b2c;
+      --surface: #ffffff;
+      --surface-mint: #f0fdf7;
+      --ink: #06231a;
+      --ink-light: #ecfdf5;
+      --muted: #3b6959;
+      --muted-light: #a7f3d0;
+      --border: #a7f3d0;
+      --border-soft: #d1fae5;
+      --emerald: #10b981;
+      --emerald-deep: #047857;
+      --emerald-soft: #ecfdf5;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --ok: #047857;
+      --ok-bg: #d1fae5;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --shadow: 0 14px 32px rgba(2, 18, 13, 0.35);
+    }
 
-  const CREDS = {
-    admin:   { users: ["parasgoyal91"], passes: ["omspmcforiitjee786"], label: "Admin Control" },
-    student: { label: "Student Portal" },
-    parent:  { label: "Parent Portal" }
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #041a13 0%, #0b3b2c 58%, #047857 100%);
+      color: var(--ink-light);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 6px 22px rgba(2, 18, 13, 0.45);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #ecfdf5;
+    }
+    .brand h1 { margin: 0; font-size: 1.22rem; font-weight: 800; }
+
+    .session-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .session-pill {
+      background: rgba(236, 253, 245, 0.14);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ecfdf5;
+    }
+    .sync-pill {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+    .sync-pill.live {
+      background: rgba(16, 185, 129, 0.32);
+      color: #ffffff;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--emerald); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    button.primary { background: var(--emerald); color: #041a13; border-color: var(--emerald); }
+    button.forest { background: var(--card-dark); color: #ecfdf5; border-color: var(--emerald); }
+    button.ok { background: var(--emerald-deep); color: #ffffff; border-color: var(--emerald); }
+    button.danger { background: var(--err); color: #ffffff; border-color: var(--err); }
+    button.audit { background: var(--emerald-soft); color: var(--ink); border-color: var(--emerald); }
+    button.ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ecfdf5;
+      border-color: rgba(167, 243, 208, 0.35);
+    }
+
+    .landing-wrap {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #0b3b2c 0%, #06231a 72%);
+    }
+    .landing-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-dark);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      color: var(--ink-light);
+    }
+    .landing-logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #047857, #10b981);
+      color: #041a13;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.45rem;
+    }
+    .landing-kicker { margin: 0 0 6px; font-size: 0.86rem; font-weight: 700; color: var(--muted-light); }
+    .landing-title { margin: 0 0 26px; font-size: 1.72rem; font-weight: 800; color: #ffffff; }
+    .landing-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 520px) { .landing-btns { grid-template-columns: 1fr; } }
+    .landing-btn { padding: 14px 10px; font-size: 0.92rem; border-radius: 12px; }
+
+    .container { max-width: 1320px; margin: 18px auto 56px; padding: 0 16px; }
+    .toolbar-card {
+      background: var(--card-dark);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      color: var(--ink-light);
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(236, 253, 245, 0.12);
+      color: var(--ink-light);
+      border: 1px solid rgba(167, 243, 208, 0.28);
+    }
+    .chip.active { background: var(--emerald); color: #041a13; border-color: var(--emerald); }
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      padding: 8px 12px;
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: #06231a;
+      color: #ffffff;
+    }
+    .search-input::placeholder { color: #86efac; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    @media (max-width: 1020px) { .two-col { grid-template-columns: 1fr; } }
+
+    .class-panel {
+      background: var(--card-dark);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      color: var(--ink-light);
+    }
+    .class-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(167, 243, 208, 0.25);
+    }
+    .class-head h2 { margin: 0; font-size: 1.12rem; color: #ffffff; }
+    .muted-light { color: var(--muted-light); font-size: 0.8rem; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+
+    .test-list { display: flex; flex-direction: column; gap: 10px; }
+    .test-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 12px 14px;
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .test-item.locked { background: var(--surface-mint); border-style: dashed; }
+    .test-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .test-chapters { font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+    .test-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-open { background: var(--ok-bg); color: var(--ok); }
+    .b-lock { background: var(--err-bg); color: var(--err); }
+    .b-att { background: #e0f2fe; color: #0369a1; }
+    .b-l1 { background: #dcfce7; color: #166534; }
+    .b-l2 { background: #a7f3d0; color: #065f46; }
+    .b-l3 { background: var(--gold-bg); color: var(--gold); }
+
+    .audit-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .audit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .dist-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: #d1fae5; }
+    .dist-easy { background: #34d399; }
+    .dist-hard { background: #047857; }
+    .dist-above { background: #06231a; }
+    .r-tag { padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .r-balanced { background: #d1fae5; color: #065f46; }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 18, 13, 0.74);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 64px rgba(2, 18, 13, 0.5);
+    }
+    .modal.narrow { max-width: 440px; }
+    .modal-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .timer {
+      background: var(--emerald-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-mint);
+    }
+    .cbt-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .cbt-shell { grid-template-columns: 1fr; } }
+    .cbt-main {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .cbt-q-head {
+      background: #0b3b2c;
+      color: #ecfdf5;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .cbt-q-body { padding: 18px; min-height: 240px; }
+    .cbt-q-text { font-size: 1.04rem; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
+    .cbt-math-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-mint);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .cbt-opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .cbt-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    .cbt-opt.selected { border-color: var(--emerald-deep); background: var(--emerald-soft); }
+    .cbt-opt input { width: auto; margin: 0; accent-color: var(--emerald-deep); }
+    .cbt-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: #f0fdf7;
+      border-top: 1px solid var(--border-soft);
+    }
+    .cbt-palette {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f0fdf7;
+      padding: 12px;
+    }
+    .cbt-palette-title { font-size: 0.84rem; font-weight: 800; color: var(--ink); margin: 0 0 10px; }
+    .cbt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .q-num-btn {
+      padding: 8px 0;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .q-num-btn.visited { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .q-num-btn.answered { background: #d1fae5; border-color: #047857; color: #065f46; }
+    .q-num-btn.review { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; }
+    .q-num-btn.answered-review { background: #ddd6fe; border-color: #047857; color: #064e3b; box-shadow: inset 0 0 0 2px #047857; }
+    .q-num-btn.current { outline: 2.5px solid #06231a; outline-offset: 1px; }
+    .cbt-legend {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .cbt-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid #64748b; display: inline-block; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { border: 1px solid var(--border); background: var(--emerald-soft); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-box strong { display: block; font-size: 1.2rem; color: var(--ink); }
+
+    .confirm-box {
+      border: 1px solid var(--gold);
+      background: var(--gold-bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-field { margin-top: 12px; }
+    .form-field label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .sched-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .sched-table th, .sched-table td { border: 1px solid var(--border-soft); padding: 7px 8px; text-align: left; }
+    .sched-table th { background: var(--card-dark); color: #ffffff; }
+
+    .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 1020px) { .admin-grid { grid-template-columns: 1fr; } }
+    .student-row-card {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .lb-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--surface); }
+    .lb-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; color: var(--ink); }
+    .lb-table th, .lb-table td { padding: 9px 10px; border-bottom: 1px solid var(--border-soft); text-align: left; white-space: nowrap; }
+    .lb-table th { background: #06231a; color: #ecfdf5; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    .lb-table tr.me-row { background: #ecfdf5; font-weight: 700; }
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .rank-1 { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .rank-2 { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
+    .rank-3 { background: #ffedd5; color: #9a3412; border: 1px solid #fb923c; }
+    .att-chip-group { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .att-btn { padding: 5px 10px; font-size: 0.76rem; border-radius: 8px; }
+    .att-btn.active-p { background: var(--ok); color: #ffffff; border-color: var(--ok); }
+    .att-btn.active-a { background: var(--err); color: #ffffff; border-color: var(--err); }
+    .att-btn.active-l { background: var(--gold); color: #ffffff; border-color: var(--gold); }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--card-dark);
+      color: #ecfdf5;
+      border: 1px solid var(--emerald);
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 12px 26px rgba(2, 18, 13, 0.45);
+    }
+
+    @media print {
+      body.print-sched .topbar,
+      body.print-sched .container,
+      body.print-sched .toast,
+      body.print-sched .no-print { display: none !important; }
+      .backdrop { position: static; background: none; padding: 0; }
+      .modal { max-height: none; box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">PMC</div>
+        <div>
+          <h1>PMC for IIT JEE</h1>
+        </div>
+      </div>
+      <div class="session-box" id="headerSession" style="display:none;">
+        <span class="sync-pill" id="cloudStatus">Firebase Ready</span>
+        <span class="session-pill" id="sessionLabel">Session</span>
+        <button class="ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="appRoot"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  // Replace with your Firebase project config to enable live Firestore sync
+  const FIREBASE_CONFIG = {
+    apiKey: "REPLACE_WITH_FIREBASE_API_KEY",
+    authDomain: "REPLACE_WITH_PROJECT_ID.firebaseapp.com",
+    projectId: "REPLACE_WITH_PROJECT_ID",
+    storageBucket: "REPLACE_WITH_PROJECT_ID.appspot.com",
+    messagingSenderId: "REPLACE_WITH_SENDER_ID",
+    appId: "REPLACE_WITH_APP_ID"
   };
 
-  function submitLogin(e) {
-    e.preventDefault();
-    const role = state.loginRole;
-    const u = norm(document.getElementById("loginUser")?.value);
-    const p = norm(document.getElementById("loginPass")?.value);
-    const errEl = document.getElementById("loginErr");
+  let cloudDb = null;
+  let cloudDocRef = null;
+  let syncingFromCloud = false;
+  let cloudLive = false;
 
-    if (role === "admin") {
-      if (CREDS.admin.users.includes(u) && CREDS.admin.passes.includes(p)) {
-        state.role = "admin";
-        state.sessionLabel = CREDS.admin.label;
-        writeStore(KEY_ROLE, "admin");
-        closeModal(); render(); showToast("Admin Login successful");
-        return;
-      }
-      if (errEl) errEl.textContent = "Invalid Admin ID or Password.";
-      return;
-    }
-
-    const stuMatch = state.students.find((s, i) => {
-      const roll = 101 + i;
-      const slug = s.name.toLowerCase().replace(/[^a-z0-9]/g, "");
-      return [s.id, `${slug}_stu${roll}`, s.name].map(norm).includes(u);
-    });
-
-    if (role === "student") {
-      if (stuMatch && p === norm(stuMatch.pass || `pmc@${stuMatch.id.split("-")[1]}`)) {
-        state.role = "student";
-        state.activeStudentId = stuMatch.id;
-        state.sessionLabel = `${stuMatch.name} (${stuMatch.id})`;
-      } else {
-        if (errEl) errEl.textContent = "Invalid Student ID or Password.";
-        return;
-      }
-      writeStore(KEY_ROLE, "student"); closeModal(); render(); showToast(`Logged in: ${state.sessionLabel}`);
-      return;
-    }
-
-    if (role === "parent") {
-      if (stuMatch && p === norm("parent@2026")) {
-        state.role = "parent";
-        state.parentSelectedStudentId = stuMatch.id;
-        state.parentLockedStudentId = stuMatch.id;
-        state.sessionLabel = `Parent • ${stuMatch.name}`;
-      } else {
-        if (errEl) errEl.textContent = "Invalid Student ID or Parent Password.";
-        return;
-      }
-      writeStore(KEY_ROLE, "parent"); closeModal(); render(); showToast(`Logged in: ${state.sessionLabel}`);
+  function updateCloudIndicator() {
+    const el = document.getElementById("cloudStatus");
+    if (!el) return;
+    if (cloudLive) {
+      el.textContent = "Firebase Live";
+      el.classList.add("live");
+    } else {
+      el.textContent = "Firebase Ready";
+      el.classList.remove("live");
     }
   }
+
+  const memoryStore = new Map();
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function readStore(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null || raw === "undefined") {
+        return memoryStore.has(key) ? memoryStore.get(key) : fallback;
+      }
+      return JSON.parse(raw);
+    } catch (_) {
+      return memoryStore.has(key) ? memoryStore.get(key) : fallback;
+    }
+  }
+
+  function writeStore(key, val) {
+    try {
+      if (val === null || val === undefined) {
+        memoryStore.delete(key);
+        window.localStorage.removeItem(key);
+      } else {
+        memoryStore.set(key, val);
+        window.localStorage.setItem(key, JSON.stringify(val));
+      }
+    } catch (_) {
+      if (val === null || val === undefined) memoryStore.delete(key);
+      else memoryStore.set(key, val);
+    }
+  }
+
+  function sanitizeLabel(str) {
+    return String(str ?? "")
+      .replace(/\b(Level\s*[123]|Easy-PYQ|Mains-Hard|Above-Coaching|Above Coaching|PYQ\+|PYQ|Allen(?:\s*Sheet|\s*Ex-3)?|Aakash(?:\s*SRG|\s*PYQ)?|Resonance|FIITJEE|SRG\+|SRG|Lakshya\+)\b/gi, "")
+      .replace(/\s*[•|]\s*(?=[•|]|$)/g, "")
+      .replace(/^\s*[•|]\s*|\s*[•|]\s*$/g, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function fallbackMathHtml(expr) {
+    const s = sanitizeLabel(expr);
+    return escapeHtml(s)
+      .replace(/\\operatorname\{([^}]+)\}/g, "$1")
+      .replace(/\\text\{([^}]+)\}/g, "$1")
+      .replace(/\\sqrt\{([^{}]+)\}/g, "&radic;($1)")
+      .replace(/\^2\b/g, "²")
+      .replace(/\^3\b/g, "³")
+      .replace(/\^n\b/g, "ⁿ")
+      .replace(/[{}]/g, "");
+  }
+
+  function renderMath(container) {
+    if (!container) return;
+    const katexObj = window.katex;
+    const canKatex = !!(katexObj && typeof katexObj.render === "function");
+    container.querySelectorAll("[data-math]").forEach(el => {
+      const expr = sanitizeLabel(el.getAttribute("data-math") || "");
+      const displayMode = el.getAttribute("data-display") === "true";
+      if (!canKatex) {
+        el.innerHTML = fallbackMathHtml(expr);
+        return;
+      }
+      try {
+        katexObj.render(expr, el, { throwOnError: false, displayMode });
+      } catch (_) {
+        el.innerHTML = fallbackMathHtml(expr);
+      }
+    });
+  }
+
+  window.addEventListener("load", () => {
+    const modal = document.getElementById("modalRoot");
+    if (modal && modal.innerHTML.trim()) renderMath(modal);
+  });
+
+  const KEY_ROLE = "pmc_v3_role";
+  const KEY_U11 = "pmc_v3_u11";
+  const KEY_U12 = "pmc_v3_u12";
+  const KEY_A11 = "pmc_v3_a11";
+  const KEY_A12 = "pmc_v3_a12";
+  const KEY_AUD11 = "pmc_v3_aud11";
+  const KEY_AUD12 = "pmc_v3_aud12";
+  const KEY_STUDENTS = "pmc_v3_students";
+  const KEY_ATTENDANCE = "pmc_v3_attendance";
+
+  const AUTHORIZED_ADMIN_EMAILS = ["parasgoyal91@gmail.com"];
+
+  const CREDS = {
+    admin: { user: "parasgoyal91@gmail.com", pass: "omsairam786.", label: "Admin Control" },
+    student: { user: "student", pass: "jee@2026", label: "Student Portal" },
+    parent: { user: "parent", pass: "parent@2026", label: "Parent Portal" }
+  };
+
+  const DATES = [
+    ["27 Dec", "FN"], ["28 Dec", "FN"], ["29 Dec", "FN"], ["30 Dec", "FN"], ["31 Dec", "FN"],
+    ["01 Jan", "FN"], ["02 Jan", "FN"], ["03 Jan", "FN"], ["04 Jan", "FN"], ["05 Jan", "FN"],
+    ["06 Jan", "FN"], ["07 Jan", "FN"], ["08 Jan", "FN"], ["09 Jan", "FN"], ["10 Jan", "FN"],
+    ["11 Jan", "FN"], ["12 Jan", "FN"], ["13 Jan", "FN"], ["14 Jan", "FN"], ["15 Jan", "FN"],
+    ["16 Jan", "FN"], ["17 Jan", "FN"], ["18 Jan", "FN"], ["19 Jan", "FN"], ["19 Jan", "AN"]
+  ];
+
+  const COMBOS_11 = [
+    { level: "Level 1", chapters: "Sets, Relations & Functions + Complex Numbers + Quadratic Equations" },
+    { level: "Level 1", chapters: "Sequences & Series + Binomial Theorem + Permutations & Combinations" },
+    { level: "Level 1", chapters: "Straight Lines + Circles + Parabola" },
+    { level: "Level 1", chapters: "Ellipse + Hyperbola + Limits & Derivatives" },
+    { level: "Level 1", chapters: "Statistics + Permutations & Combinations (11th) + Trigonometric Functions" },
+    { level: "Level 2", chapters: "Complex Numbers + Quadratic Equations + Sequences & Series" },
+    { level: "Level 2", chapters: "Binomial Theorem + Permutations & Combinations + Straight Lines" },
+    { level: "Level 2", chapters: "Circles + Parabola + Ellipse" },
+    { level: "Level 2", chapters: "Ellipse + Hyperbola + Limits & Derivatives" },
+    { level: "Level 2", chapters: "Trigonometric Functions + Straight Lines + Circles" },
+    { level: "Level 3", chapters: "Quadratic Equations + Sequences & Series + Binomial Theorem" },
+    { level: "Level 3", chapters: "Permutations & Combinations + Complex Numbers + Limits" },
+    { level: "Level 3", chapters: "Straight Lines + Circles + Conic Sections Mix" },
+    { level: "Level 3", chapters: "Parabola + Ellipse + Hyperbola" },
+    { level: "Level 3", chapters: "Limits & Derivatives + Algebra Combo + Statistics" }
+  ];
+
+  const COMBOS_12 = [
+    { level: "Level 1", chapters: "Relations & Functions + Inverse Trig + Matrices" },
+    { level: "Level 1", chapters: "Determinants + Continuity & Differentiability + AOD" },
+    { level: "Level 1", chapters: "Integrals + Area Under Curves + Differential Equations" },
+    { level: "Level 1", chapters: "Vectors + 3D Geometry + Probability" },
+    { level: "Level 1", chapters: "Matrices + AOD + Probability" },
+    { level: "Level 2", chapters: "Relations & Functions + Matrices + Determinants" },
+    { level: "Level 2", chapters: "Inverse Trig + Continuity & Differentiability + AOD" },
+    { level: "Level 2", chapters: "AOD + Integrals + Differential Equations" },
+    { level: "Level 2", chapters: "Area Under Curves + Vectors + 3D Geometry" },
+    { level: "Level 2", chapters: "Determinants + Definite Integrals + Probability" },
+    { level: "Level 3", chapters: "Relations & Functions + Inverse Trig + AOD" },
+    { level: "Level 3", chapters: "Matrices + Determinants + Differential Equations" },
+    { level: "Level 3", chapters: "AOD + Definite Integrals + Area Under Curves" },
+    { level: "Level 3", chapters: "Integrals + Differential Equations + Vectors" },
+    { level: "Level 3", chapters: "Vectors + 3D Geometry + Probability" }
+  ];
+
+  function makeTests(cls, combos) {
+    const list = [];
+    for (let i = 1; i <= 25; i++) {
+      const [date, session] = DATES[i - 1];
+      const isMock = i >= 16;
+      const meta = isMock
+        ? { level: "PYQ Mock", chapters: `JEE Main PYQ Full Class-${cls}th Maths Mix (Set ${String.fromCharCode(64 + (i - 15))})` }
+        : combos[i - 1];
+      list.push({
+        id: i,
+        cls,
+        code: `${cls}-T${String(i).padStart(2, "0")}`,
+        date,
+        session,
+        level: meta.level,
+        chapters: meta.chapters
+      });
+    }
+    return list;
+  }
+
+  const TESTS_11 = makeTests("11", COMBOS_11);
+  const TESTS_12 = makeTests("12", COMBOS_12);
+
+  const BANK_11 = [
+    { q: "If z satisfies |z - 2 - 3i| = 2, max |z + 1 - i| =", math: "|z - (2 + 3i)| = 2 \\;\\Rightarrow\\; \\max |z + 1 - i|", opts: ["\\sqrt{26} + 2", "\\sqrt{29} + 2", "5 + \\sqrt{2}", "7"], ans: 0, sol: "r + \\sqrt{(2+1)^2 + (-3-1)^2} = 2 + \\sqrt{26}" },
+    { q: "Real roots of x² - 5|x| + 6 = 0:", math: "x^2 - 5|x| + 6 = 0", opts: ["2", "3", "4", "0"], ans: 2, sol: "|x| \\in \\{2, 3\\} \\Rightarrow x \\in \\{-3, -2, 2, 3\\}" },
+    { q: "Sₙ for aₙ = 2n + 3ⁿ:", math: "S_n = \\sum_{k=1}^{n} (2k + 3^k)", opts: ["n(n+1) + \\frac{3}{2}(3^n - 1)", "n(n+2) + \\frac{3}{2}(3^n - 1)", "n^2 + 3^n", "n(n+1) + 3^n - 1"], ans: 0, sol: "\\sum_{k=1}^{n} 2k = n(n+1), \\; \\sum_{k=1}^{n} 3^k = \\frac{3(3^n - 1)}{2}" },
+    { q: "Number of integral solutions of (x² - 4)(x² - 9) < 0:", math: "(x^2 - 4)(x^2 - 9) < 0", opts: ["0", "2", "4", "6"], ans: 1, sol: "x \\in (-3,-2) \\cup (2,3) \\Rightarrow \\text{no integers}" },
+    { q: "Remainder when 7¹⁰⁰ is divided by 5:", math: "7^{100} \\pmod 5", opts: ["1", "2", "3", "4"], ans: 0, sol: "7 \\equiv 2 \\pmod 5, \\; 2^4 \\equiv 1 \\pmod 5" }
+  ];
+
+  const BANK_12 = [
+    { q: "Onto functions A → B (|A|=5, |B|=2):", math: "2^5 - 2", opts: ["30", "32", "28", "24"], ans: 0, sol: "2^5 - 2 = 30" },
+    { q: "Principal value:", math: "\\sin^{-1}\\left(\\sin\\frac{2\\pi}{3}\\right)", opts: ["\\frac{\\pi}{3}", "\\frac{2\\pi}{3}", "-\\frac{\\pi}{3}", "\\frac{\\pi}{6}"], ans: 0, sol: "\\sin^{-1}\\left(\\sin\\frac{\\pi}{3}\\right) = \\frac{\\pi}{3}" },
+    { q: "Value of ∫₀^(π/2) sin²x dx:", math: "\\int_0^{\\pi/2} \\sin^2 x\\,dx", opts: ["\\frac{\\pi}{4}", "\\frac{\\pi}{2}", "1", "\\frac{\\pi}{8}"], ans: 0, sol: "I = \\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{4}" },
+    { q: "If A is 3×3 matrix with |A| = 5, then |2A| =", math: "\\det(2A) = 2^3 \\det(A)", opts: ["10", "20", "40", "80"], ans: 2, sol: "2^3 \\times 5 = 40" }
+  ];
+
+  const Q23_SEQUENCE_SAMPLE = {
+    q: "Sum Sₙ for aₙ = 3ⁿ + 2n:",
+    math: "a_n = 3^n + 2n, \\quad S_n = \\sum_{k=1}^{n} a_k",
+    opts: ["\\frac{3}{2}(3^n - 1) + n(n + 1)", "\\frac{1}{2}(3^n - 1) + n^2", "3^n + n(n + 1)", "\\frac{3}{2}(3^{n+1} - 1) + n^2"],
+    ans: 0,
+    sol: "\\sum_{k=1}^{n} 3^k = \\frac{3(3^n - 1)}{2}, \\; \\sum_{k=1}^{n} 2k = n(n + 1)"
+  };
+
+  function getLevelProfile(level, id) {
+    if (level === "Level 1") return { benchmark: "Level 1", dist: { easy: 52, hard: 48, above: 0 } };
+    if (level === "Level 2") return { benchmark: "Level 2", dist: { easy: 24, hard: 48, above: 28 } };
+    if (level === "Level 3") return { benchmark: "Level 3", dist: { easy: 12, hard: 40, above: 48 } };
+    const isFinale = id === 25;
+    return { benchmark: isFinale ? "PYQ Finale" : "PYQ Mock", dist: isFinale ? { easy: 16, hard: 44, above: 40 } : { easy: 28, hard: 48, above: 24 } };
+  }
+
+  function defaultLockMap(tests) { const m = {}; tests.forEach(t => { m[t.id] = false; }); return m; }
+  function defaultAuditMap(tests) { const m = {}; tests.forEach(t => { m[t.id] = { rating: "Balanced", note: "Ready for Admin pre-release inspection." }; }); return m; }
+  function defaultStudents() {
+    return [
+      { id: "STU-101", name: "Navya Bishnoi", cls: "12", phone: "" },
+      { id: "STU-102", name: "Bhavishya Bishnoi", cls: "12", phone: "" },
+      { id: "STU-103", name: "Raghav Sharma", cls: "11", phone: "" },
+      { id: "STU-104", name: "Chhavi Khurana", cls: "11", phone: "" },
+      { id: "STU-105", name: "Hidaya", cls: "11", phone: "" },
+      { id: "STU-106", name: "Tanishq", cls: "11", phone: "" },
+      { id: "STU-107", name: "Ranvijay", cls: "11", phone: "" },
+      { id: "STU-108", name: "Seerat", cls: "11", phone: "" }
+    ];
+  }
+
+  const SCHEDULE_DATES = Array.from(new Set(DATES.map(([d]) => d)));
+
+  const state = {
+    role: readStore(KEY_ROLE, null),
+    u11: { ...defaultLockMap(TESTS_11), ...(readStore(KEY_U11, {}) || {}), 1: false },
+    u12: { ...defaultLockMap(TESTS_12), ...(readStore(KEY_U12, {}) || {}), 1: false },
+    a11: readStore(KEY_A11, {}),
+    a12: readStore(KEY_A12, {}),
+    aud11: readStore(KEY_AUD11, defaultAuditMap(TESTS_11)),
+    aud12: readStore(KEY_AUD12, defaultAuditMap(TESTS_12)),
+    students: readStore(KEY_STUDENTS, defaultStudents()),
+    attendance: readStore(KEY_ATTENDANCE, {}),
+    attendanceDate: SCHEDULE_DATES[0] || "27 Dec",
+    parentSelectedStudentId: "STU-101",
+    parentLockedStudentId: null,
+    activeStudentId: "STU-101",
+    leaderboardClass: "ALL",
+    leaderboardTest: "OVERALL",
+    sessionLabel: "",
+    filter: "ALL",
+    search: "",
+    loginRole: null,
+    scheduleClass: null,
+    inspectTest: null,
+    inspectShowSol: true,
+    activeTest: null,
+    currentQIndex: 0,
+    draftAnswer: undefined,
+    visited: {},
+    answers: {},
+    review: {},
+    result: null,
+    reviewMode: false,
+    reviewFilter: "ALL",
+    confirmSubmit: false,
+    secondsLeft: 3600,
+    timerId: null
+  };
+
+  function pushStateToCloud() {
+    if (!cloudDocRef || syncingFromCloud) return;
+    const payload = {
+      u11: state.u11,
+      u12: state.u12,
+      a11: state.a11,
+      a12: state.a12,
+      aud11: state.aud11,
+      aud12: state.aud12,
+      students: state.students,
+      attendance: state.attendance,
+      updatedAt: Date.now()
+    };
+    setDoc(cloudDocRef, payload, { merge: true }).catch(() => {
+      showToast("Cloud sync warning: saved locally.");
+    });
+  }
+
+  function initFirebaseSync() {
+    try {
+      const hasConfig = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_");
+      if (!hasConfig) {
+        cloudLive = false;
+        updateCloudIndicator();
+        return;
+      }
+      const app = initializeApp(FIREBASE_CONFIG);
+      cloudDb = getFirestore(app);
+      cloudDocRef = doc(cloudDb, "pmc_portals", "iit_jee_live");
+      onSnapshot(cloudDocRef, (snap) => {
+        cloudLive = true;
+        updateCloudIndicator();
+        if (!snap.exists()) {
+          pushStateToCloud();
+          return;
+        }
+        const data = snap.data() || {};
+        syncingFromCloud = true;
+        if (data.u11) { state.u11 = { ...defaultLockMap(TESTS_11), ...data.u11, 1: false }; writeStore(KEY_U11, state.u11); }
+        if (data.u12) { state.u12 = { ...defaultLockMap(TESTS_12), ...data.u12, 1: false }; writeStore(KEY_U12, state.u12); }
+        if (data.a11) { state.a11 = data.a11; writeStore(KEY_A11, state.a11); }
+        if (data.a12) { state.a12 = data.a12; writeStore(KEY_A12, state.a12); }
+        if (data.aud11) { state.aud11 = data.aud11; writeStore(KEY_AUD11, state.aud11); }
+        if (data.aud12) { state.aud12 = data.aud12; writeStore(KEY_AUD12, state.aud12); }
+        if (Array.isArray(data.students) && data.students.length) { state.students = data.students; writeStore(KEY_STUDENTS, state.students); }
+        if (data.attendance) { state.attendance = data.attendance; writeStore(KEY_ATTENDANCE, state.attendance); }
+        syncingFromCloud = false;
+        renderAll();
+      }, () => {
+        cloudLive = false;
+        updateCloudIndicator();
+      });
+    } catch (_) {
+      cloudLive = false;
+      updateCloudIndicator();
+    }
+  }
+
+  function getUnlockMap(cls) { return cls === "11" ? state.u11 : state.u12; }
+  function getAttemptMap(cls) { return cls === "11" ? state.a11 : state.a12; }
+  function getAuditMap(cls) { return cls === "11" ? state.aud11 : state.aud12; }
+
+  function levelBadge(level) {
+    if (level === "Level 1") return `<span class="badge b-l1">Level 1</span>`;
+    if (level === "Level 2") return `<span class="badge b-l2">Level 2</span>`;
+    if (level === "Level 3") return `<span class="badge b-l3">Level 3</span>`;
+    return `<span class="badge b-open">${escapeHtml(level)}</span>`;
+  }
+
+  function buildQuestions(test) {
+    const bank = test.cls === "11" ? BANK_11 : BANK_12;
+    const chList = test.chapters.split("+").map(s => s.trim()).filter(Boolean);
+    const qs = [];
+    for (let i = 1; i <= 25; i++) {
+      const sample = i === 23 ? Q23_SEQUENCE_SAMPLE : bank[(i - 1) % bank.length];
+      const ch = chList[(i - 1) % chList.length] || test.chapters;
+      qs.push({
+        id: i,
+        chapter: ch,
+        text: `Q${i} [${ch}]: ${sample.q}`,
+        math: sample.math,
+        opts: sample.opts,
+        ans: sample.ans,
+        sol: sample.sol
+      });
+    }
+    return qs;
+  }
+
+  function resolvePortalLogin(role, user, pass) {
+    const u = String(user || "").trim().toLowerCase();
+    const p = String(pass || "").trim();
+    if (role === "admin") {
+      const allowedAdmins = AUTHORIZED_ADMIN_EMAILS.map(e => String(e).trim().toLowerCase());
+      const isAdminId = u === CREDS.admin.user.toLowerCase() || allowedAdmins.includes(u);
+      if (isAdminId && p === CREDS.admin.pass) {
+        return { ok: true, label: CREDS.admin.label };
+      }
+      return { ok: false };
+    }
+    if (role === "student") {
+      if (u === CREDS.student.user && p === CREDS.student.pass) {
+        return { ok: true, label: CREDS.student.label, studentId: state.students[0]?.id || "STU-101" };
+      }
+      const match = state.students.find((s, idx) => {
+        const rollNum = String(101 + idx);
+        const slug = s.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return u === `${slug}_stu${rollNum}` && p === `pmc@${rollNum}`;
+      });
+      if (match) return { ok: true, label: `${match.name} (${match.id})`, studentId: match.id };
+      return { ok: false };
+    }
+    if (role === "parent") {
+      if (u === CREDS.parent.user && p === CREDS.parent.pass) {
+        return { ok: true, label: CREDS.parent.label, studentId: state.students[0]?.id || "STU-101" };
+      }
+      const match = state.students.find((s, idx) => {
+        const rollNum = String(101 + idx);
+        const slug = s.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return u === `${slug}_par${rollNum}` && p === `par@${rollNum}`;
+      });
+      if (match) return { ok: true, label: `${match.name} Parent`, studentId: match.id };
+      return { ok: false };
+    }
+    return { ok: false };
+  }
+
+  function showToast(msg) {
+    const root = document.getElementById("toastRoot");
+    if (!root) return;
+    root.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+    clearTimeout(window.__pmcToastTimer);
+    window.__pmcToastTimer = setTimeout(() => { root.innerHTML = ""; }, 2600);
+  }
+
+  function renderHeader() {
+    const box = document.getElementById("headerSession");
+    const lbl = document.getElementById("sessionLabel");
+    if (!state.role) {
+      box.style.display = "none";
+      return;
+    }
+    box.style.display = "flex";
+    const roleName = state.role === "admin" ? "Admin" : state.role === "parent" ? "Parent" : "Student";
+    lbl.textContent = state.sessionLabel ? `${roleName} • ${state.sessionLabel}` : roleName;
+  }
+
+  function renderLanding() {
+    return `
+      <section class="landing-wrap">
+        <div class="landing-card">
+          <div class="landing-logo">PMC</div>
+          <p class="landing-kicker">Paras Mathematics Classes</p>
+          <h2 class="landing-title">PMC for IIT JEE</h2>
+          <div class="landing-btns">
+            <button class="primary landing-btn" onclick="openLogin('student')">Student Login</button>
+            <button class="forest landing-btn" onclick="openLogin('parent')">Parent Login</button>
+            <button class="audit landing-btn" onclick="openLogin('admin')">Admin Login</button>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function filteredTests(list) {
+    return list.filter(t => {
+      if (state.filter !== "ALL" && t.level !== state.filter) return false;
+      if (state.search.trim()) {
+        const q = state.search.toLowerCase();
+        return `${t.code} ${t.date} ${t.chapters} ${t.level}`.toLowerCase().includes(q);
+      }
+      return true;
+    });
+  }
+
+  function renderTestRow(t, isAdmin) {
+    const lockMap = getUnlockMap(t.cls);
+    const locked = !!lockMap[t.id];
+    const auditEntry = getAuditMap(t.cls)[t.id] || { rating: "Balanced", note: "" };
+    const profile = getLevelProfile(t.level, t.id);
+    const att = getAttemptMap(t.cls)[t.id];
+    const statusBadge = locked
+      ? `<span class="badge b-lock">Locked</span>`
+      : `<span class="badge b-open">Open</span>`;
+    const attBadge = att
+      ? `<span class="badge b-att">${att.score}/${att.total}</span>`
+      : "";
+
+    return `
+      <div class="test-item ${locked ? "locked" : ""}">
+        <div class="test-top">
+          <div>
+            <strong>${escapeHtml(t.code)}</strong> • ${escapeHtml(t.date)} (${escapeHtml(t.session)}) ${levelBadge(t.level)} ${statusBadge} ${attBadge}
+          </div>
+          <span class="r-tag r-balanced">${escapeHtml(auditEntry.rating || "Balanced")}</span>
+        </div>
+        <div class="test-chapters">${escapeHtml(t.chapters)}</div>
+        <div class="audit-box">
+          <div class="audit-meta">
+            <span>${escapeHtml(profile.benchmark)}</span>
+            <span>${auditEntry.auditedAt ? "Audited" : "Pending Audit"}</span>
+          </div>
+          <div class="dist-bar">
+            <div class="dist-easy" style="width:${profile.dist.easy}%"></div>
+            <div class="dist-hard" style="width:${profile.dist.hard}%"></div>
+            <div class="dist-above" style="width:${profile.dist.above}%"></div>
+          </div>
+        </div>
+        <div class="test-bottom">
+          <span class="muted">${escapeHtml(auditEntry.note || "")}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${isAdmin
+              ? `<button class="audit" onclick="openAuditModal('${t.cls}', ${t.id})">Audit</button>
+                 <button class="${locked ? "ok" : "forest"}" onclick="toggleLock('${t.cls}', ${t.id})">${locked ? "Unlock" : "Lock"}</button>`
+              : `<button class="primary" ${locked ? "disabled" : ""} onclick="startTest('${t.cls}', ${t.id})">${att ? "Re-Attempt" : "Start Test"}</button>`}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLeaderboardSection() {
+    const rows = state.students.map((s) => {
+      const a11Vals = Object.values(state.a11 || {});
+      const a12Vals = Object.values(state.a12 || {});
+      const combined = s.cls === "12" ? a12Vals : a11Vals;
+      const attempted = combined.length;
+      const totalScore = combined.reduce((sum, x) => sum + (Number(x.score) || 0), 0);
+      const totalMax = combined.reduce((sum, x) => sum + (Number(x.total) || 0), 0);
+      const pct = attempted > 0 && totalMax > 0 ? `${Math.round((totalScore / totalMax) * 100)}%` : "—";
+      return { ...s, attempted, totalScore, pct };
+    });
+
+    const filtered = rows
+      .filter(r => state.leaderboardClass === "ALL" || r.cls === state.leaderboardClass)
+      .sort((a, b) => b.pct - a.pct || b.totalScore - a.totalScore);
+
+    return `
+      <div class="toolbar-card" style="margin-top:18px;">
+        <div class="toolbar-row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Class Leaderboard (8 Enrolled Students)</h3>
+          <div class="chips">
+            <button class="chip ${state.leaderboardClass === "ALL" ? "active" : ""}" onclick="setLeaderboardClass('ALL')">All</button>
+            <button class="chip ${state.leaderboardClass === "11" ? "active" : ""}" onclick="setLeaderboardClass('11')">Class 11</button>
+            <button class="chip ${state.leaderboardClass === "12" ? "active" : ""}" onclick="setLeaderboardClass('12')">Class 12</button>
+          </div>
+        </div>
+        <div class="lb-table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Tests</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((r, i) => `
+                <tr class="${r.id === state.activeStudentId ? "me-row" : ""}">
+                  <td><span class="rank-pill ${i === 0 ? "rank-1" : i === 1 ? "rank-2" : i === 2 ? "rank-3" : ""}">#${i + 1}</span></td>
+                  <td>${escapeHtml(r.id)}</td>
+                  <td>${escapeHtml(r.name)}</td>
+                  <td>Class ${escapeHtml(r.cls)}</td>
+                  <td>${r.attempted}</td>
+                  <td>${r.attempted > 0 ? r.totalScore : 0}</td>
+                  <td>${r.pct}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAdminAttendanceSection() {
+    const dateVal = state.attendanceDate;
+    const dayMap = state.attendance[dateVal] || {};
+    return `
+      <div class="toolbar-card" style="margin-top:18px;">
+        <div class="toolbar-row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Attendance Register (${escapeHtml(dateVal)})</h3>
+          <select onchange="setAttendanceDate(this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:#06231a;color:#fff;">
+            ${SCHEDULE_DATES.map(d => `<option value="${d}" ${d === dateVal ? "selected" : ""}>${d}</option>`).join("")}
+          </select>
+        </div>
+        <div class="two-col">
+          ${state.students.map(s => {
+            const st = dayMap[s.id] || "P";
+            return `
+              <div class="student-row-card">
+                <div>
+                  <strong>${escapeHtml(s.name)}</strong>
+                  <div class="muted">${escapeHtml(s.id)} • Class ${escapeHtml(s.cls)}</div>
+                </div>
+                <div class="att-chip-group">
+                  <button class="att-btn ${st === "P" ? "active-p" : ""}" onclick="markAttendance('${s.id}','P')">P</button>
+                  <button class="att-btn ${st === "A" ? "active-a" : ""}" onclick="markAttendance('${s.id}','A')">A</button>
+                  <button class="att-btn ${st === "L" ? "active-l" : ""}" onclick="markAttendance('${s.id}','L')">L</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPortal() {
+    const isAdmin = state.role === "admin";
+    const isParent = state.role === "parent";
+    const t11 = filteredTests(TESTS_11);
+    const t12 = filteredTests(TESTS_12);
+
+    let parentBanner = "";
+    if (isParent) {
+      const target = state.students.find(s => s.id === state.parentSelectedStudentId) || state.students[0];
+      const map = target?.cls === "12" ? state.a12 : state.a11;
+      const count = Object.keys(map || {}).length;
+      const avg = count ? Math.round(Object.values(map).reduce((a, b) => a + (b.score / b.total) * 100, 0) / count) : 0;
+      parentBanner = `
+        <div class="toolbar-card">
+          <div class="toolbar-row">
+            <div>
+              <strong>Parent Monitoring:</strong> ${escapeHtml(target.name)} (${escapeHtml(target.id)}, Class ${escapeHtml(target.cls)})
+              <div class="muted-light">Tests Attempted: ${count} • Average Accuracy: ${avg}%</div>
+            </div>
+            <select onchange="selectParentStudent(this.value)" style="padding:7px 10px;border-radius:8px;background:#06231a;color:#fff;border:1px solid var(--border);">
+              ${state.students.map(s => `<option value="${s.id}" ${s.id === target.id ? "selected" : ""}>${escapeHtml(s.name)} (Class ${s.cls})</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <main class="container">
+        ${parentBanner}
+        <div class="toolbar-card">
+          <div class="toolbar-row">
+            <div class="chips">
+              ${["ALL", "Level 1", "Level 2", "Level 3", "PYQ Mock"].map(f => `
+                <button class="chip ${state.filter === f ? "active" : ""}" onclick="setFilter('${f}')">${f}</button>
+              `).join("")}
+            </div>
+            <input class="search-input" type="text" placeholder="Search code, date, chapter..." value="${escapeHtml(state.search)}" oninput="setSearch(this.value)" />
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="ghost" onclick="openSchedule('11')">11th Schedule</button>
+              <button class="ghost" onclick="openSchedule('12')">12th Schedule</button>
+              ${isAdmin ? `<button class="ok" onclick="unlockAll(false)">Publish All</button><button class="danger" onclick="unlockAll(true)">Lock All</button>` : ""}
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <section class="class-panel">
+            <div class="class-head">
+              <div>
+                <h2>Class 11th Maths (25 Tests)</h2>
+                <div class="muted-light">27 Dec – 19 Jan • Showing ${t11.length}</div>
+              </div>
+            </div>
+            <div class="test-list">${t11.map(t => renderTestRow(t, isAdmin)).join("")}</div>
+          </section>
+
+          <section class="class-panel">
+            <div class="class-head">
+              <div>
+                <h2>Class 12th Maths (25 Tests)</h2>
+                <div class="muted-light">27 Dec – 19 Jan • Showing ${t12.length}</div>
+              </div>
+            </div>
+            <div class="test-list">${t12.map(t => renderTestRow(t, isAdmin)).join("")}</div>
+          </section>
+        </div>
+
+        ${renderLeaderboardSection()}
+        ${isAdmin ? renderAdminAttendanceSection() : ""}
+      </main>
+    `;
+  }
+
+  function renderApp() {
+    const root = document.getElementById("appRoot");
+    if (!root) return;
+    root.innerHTML = state.role ? renderPortal() : renderLanding();
+  }
+
+  function renderLoginModal() {
+    if (!state.loginRole) return "";
+    const title = state.loginRole === "admin" ? "Admin Login" : state.loginRole === "parent" ? "Parent Login" : "Student Login";
+    return `
+      <div class="backdrop" onclick="if(event.target===this)closeLogin()">
+        <div class="modal narrow" role="dialog" aria-modal="true">
+          <div class="modal-head">
+            <h3 style="margin:0;">${title}</h3>
+            <button onclick="closeLogin()">Close</button>
+          </div>
+          <form onsubmit="submitLogin(event)">
+            <div class="form-field">
+              <label for="loginUser">User ID / Email</label>
+              <input id="loginUser" type="text" required autocomplete="username" />
+            </div>
+            <div class="form-field">
+              <label for="loginPass">Password</label>
+              <input id="loginPass" type="password" required autocomplete="current-password" />
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end;">
+              <button type="button" onclick="closeLogin()">Cancel</button>
+              <button type="submit" class="primary">Sign In</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAuditModal() {
+    if (!state.inspectTest) return "";
+    const t = state.inspectTest;
+    const auditMap = getAuditMap(t.cls);
+    const entry = auditMap[t.id] || { rating: "Balanced", note: "" };
+    const qs = buildQuestions(t);
+    const duplicateCount = new Set(qs.map(q => q.math)).size < qs.length ? "Yes" : "No";
+    return `
+      <div class="backdrop" onclick="if(event.target===this)closeAuditModal()">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-head">
+            <div>
+              <h3 style="margin:0;">Audit Test: ${escapeHtml(t.code)} • ${escapeHtml(t.date)} (${escapeHtml(t.session)})</h3>
+              <div class="muted">${escapeHtml(t.chapters)} • 25 Questions • Max Marks: 100 (+4 / -1) • Repeated Formula: ${duplicateCount}</div>
+            </div>
+            <button onclick="closeAuditModal()">Close</button>
+          </div>
+          <div class="form-field">
+            <label for="auditRating">Audit Status</label>
+            <select id="auditRating">
+              <option value="Balanced" ${entry.rating === "Balanced" ? "selected" : ""}>Balanced &amp; Verified</option>
+              <option value="Needs Review" ${entry.rating === "Needs Review" ? "selected" : ""}>Needs Review</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="auditNote">Auditor Note</label>
+            <input id="auditNote" type="text" value="${escapeHtml(entry.note || "")}" />
+          </div>
+          <div style="margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="ok" onclick="saveAuditAndToggleLock('${t.cls}', ${t.id})">Save Audit &amp; Toggle Lock</button>
+          </div>
+          ${qs.map(q => `
+            <div class="q-card">
+              <div style="font-weight:700;">${escapeHtml(q.text)}</div>
+              <div class="cbt-math-box" data-math="${escapeHtml(q.math)}" data-display="false"></div>
+              <div style="margin-top:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;">
+                ${q.opts.map((opt, idx) => `
+                  <div style="padding:6px 10px;border-radius:8px;border:1px solid ${idx === q.ans ? "var(--emerald-deep)" : "var(--border-soft)"};background:${idx === q.ans ? "var(--ok-bg)" : "#fff"};font-size:0.86rem;">
+                    <strong>${String.fromCharCode(65 + idx)}.</strong> <span data-math="${escapeHtml(opt)}" data-display="false"></span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="muted" style="margin-top:8px;color:var(--ink);font-weight:600;">
+                Answer Key: Option ${String.fromCharCode(65 + q.ans)} (<span data-math="${escapeHtml(q.opts[q.ans] || "")}" data-display="false"></span>) • Solution: <span data-math="${escapeHtml(q.sol)}" data-display="false"></span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderScheduleModal() {
+    if (!state.scheduleClass) return "";
+    const list = state.scheduleClass === "11" ? TESTS_11 : TESTS_12;
+    return `
+      <div class="backdrop" onclick="if(event.target===this)closeSchedule()">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-head">
+            <h3 style="margin:0;">Class ${escapeHtml(state.scheduleClass)}th Test Schedule</h3>
+            <div class="no-print" style="display:flex;gap:8px;">
+              <button class="ok" onclick="printSchedule()">Print</button>
+              <button onclick="closeSchedule()">Close</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="sched-table">
+              <thead><tr><th>Code</th><th>Date</th><th>Session</th><th>Level</th><th>Chapters</th></tr></thead>
+              <tbody>
+                ${list.map(t => `<tr><td>${escapeHtml(t.code)}</td><td>${escapeHtml(t.date)}</td><td>${escapeHtml(t.session)}</td><td>${escapeHtml(t.level)}</td><td>${escapeHtml(t.chapters)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function formatTimer(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function renderExamModal() {
+    if (!state.activeTest) return "";
+    const t = state.activeTest;
+    const qs = t.questions;
+    const q = qs[state.currentQIndex] || qs[0];
+
+    if (state.result) {
+      const r = state.result;
+      return `
+        <div class="backdrop">
+          <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-head">
+              <h3 style="margin:0;">Result: ${escapeHtml(t.code)}</h3>
+              <button class="primary" onclick="closeExam()">Done</button>
+            </div>
+            <div class="stats-row">
+              <div class="stat-box"><strong>${r.score}/${r.total}</strong><span class="muted">Score (+4 / -1)</span></div>
+              <div class="stat-box"><strong>${r.correct}</strong><span class="muted">Correct (+4)</span></div>
+              <div class="stat-box"><strong>${r.wrong}</strong><span class="muted">Wrong (-1)</span></div>
+              <div class="stat-box"><strong>${r.skipped}</strong><span class="muted">Skipped (0)</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const selected = state.draftAnswer !== undefined ? state.draftAnswer : state.answers[q.id];
+
+    return `
+      <div class="backdrop">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-head">
+            <div>
+              <h3 style="margin:0;">${escapeHtml(t.code)} • ${escapeHtml(t.chapters)}</h3>
+              <div class="muted">25 Questions • Marking Scheme: +4 Correct, -1 Wrong, 0 Skipped (Max 100)</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="timer">${formatTimer(state.secondsLeft)}</span>
+              <button onclick="requestSubmitExam()">Submit</button>
+              <button onclick="closeExam()">Exit</button>
+            </div>
+          </div>
+
+          ${state.confirmSubmit ? `
+            <div class="confirm-box">
+              <span>Submit test now?</span>
+              <div style="display:flex;gap:8px;">
+                <button class="ok" onclick="submitExam()">Confirm Submit</button>
+                <button onclick="cancelSubmitExam()">Cancel</button>
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="cbt-shell">
+            <div class="cbt-main">
+              <div class="cbt-q-head">
+                <span>Question ${state.currentQIndex + 1} of ${qs.length} (+4 / -1)</span>
+                <span>${escapeHtml(q.chapter)}</span>
+              </div>
+              <div class="cbt-q-body">
+                <p class="cbt-q-text">${escapeHtml(q.text)}</p>
+                <div class="cbt-math-box" data-math="${escapeHtml(q.math)}" data-display="true"></div>
+                <div class="cbt-opts">
+                  ${q.opts.map((opt, idx) => `
+                    <label class="cbt-opt ${selected === idx ? "selected" : ""}">
+                      <input type="radio" name="opt" ${selected === idx ? "checked" : ""} onchange="selectDraft(${idx})" />
+                      <span><strong>${String.fromCharCode(65 + idx)}.</strong> <span data-math="${escapeHtml(opt)}" data-display="false"></span></span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="cbt-footer">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button onclick="prevQ()" ${state.currentQIndex === 0 ? "disabled" : ""}>Previous</button>
+                  <button onclick="clearDraft()">Clear</button>
+                  <button class="audit" onclick="markReviewAndNext()">Mark for Review</button>
+                </div>
+                <button class="primary" onclick="saveAndNext()">Save &amp; Next</button>
+              </div>
+            </div>
+
+            <aside class="cbt-palette">
+              <p class="cbt-palette-title">Question Palette</p>
+              <div class="cbt-grid">
+                ${qs.map((item, idx) => {
+                  const ans = state.answers[item.id] !== undefined;
+                  const rev = !!state.review[item.id];
+                  const vis = !!state.visited[item.id];
+                  let cls = "";
+                  if (ans && rev) cls = "answered-review";
+                  else if (rev) cls = "review";
+                  else if (ans) cls = "answered";
+                  else if (vis) cls = "visited";
+                  if (idx === state.currentQIndex) cls += " current";
+                  return `<button class="q-num-btn ${cls}" onclick="jumpQ(${idx})">${idx + 1}</button>`;
+                }).join("")}
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderModal() {
+    const root = document.getElementById("modalRoot");
+    if (!root) return;
+    root.innerHTML = renderLoginModal() || renderAuditModal() || renderScheduleModal() || renderExamModal() || "";
+    renderMath(root);
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderApp();
+    renderModal();
+    updateCloudIndicator();
+  }
+
+  window.openLogin = (role) => { state.loginRole = role; renderModal(); };
+  window.closeLogin = () => { state.loginRole = null; renderModal(); };
+  window.submitLogin = (e) => {
+    e.preventDefault();
+    try {
+      const u = document.getElementById("loginUser")?.value || "";
+      const p = document.getElementById("loginPass")?.value || "";
+      const role = state.loginRole || "admin";
+      const res = resolvePortalLogin(role, u, p);
+      if (!res.ok) {
+        showToast("Invalid ID or password. Check Admin ID/Email and password.");
+        return;
+      }
+      state.role = role;
+      state.sessionLabel = res.label;
+      if (res.studentId) {
+        state.activeStudentId = res.studentId;
+        state.parentSelectedStudentId = res.studentId;
+      }
+      state.loginRole = null;
+      writeStore(KEY_ROLE, state.role);
+      renderAll();
+      showToast(`Signed in to ${res.label}`);
+    } catch (_) {
+      showToast("Login error. Please refresh and try again.");
+    }
+  };
+  window.logout = () => {
+    clearInterval(state.timerId);
+    state.role = null;
+    state.sessionLabel = "";
+    state.activeTest = null;
+    writeStore(KEY_ROLE, null);
+    renderAll();
+  };
+
+  window.setFilter = (f) => { state.filter = f; renderApp(); };
+  window.setSearch = (v) => { state.search = v; renderApp(); };
+  window.setLeaderboardClass = (c) => { state.leaderboardClass = c; renderApp(); };
+  window.selectParentStudent = (id) => { state.parentSelectedStudentId = id; renderApp(); };
+  window.setAttendanceDate = (d) => { state.attendanceDate = d; renderApp(); };
+  window.markAttendance = (sid, status) => {
+    const d = state.attendanceDate;
+    if (!state.attendance[d]) state.attendance[d] = {};
+    state.attendance[d][sid] = status;
+    writeStore(KEY_ATTENDANCE, state.attendance);
+    pushStateToCloud();
+    renderApp();
+  };
+
+  window.toggleLock = (cls, id) => {
+    const lockMap = getUnlockMap(cls);
+    if (id === 1) {
+      lockMap[1] = false;
+      writeStore(cls === "11" ? KEY_U11 : KEY_U12, lockMap);
+      pushStateToCloud();
+      renderAll();
+      showToast("First test stays unlocked.");
+      return;
+    }
+    lockMap[id] = !lockMap[id];
+    writeStore(cls === "11" ? KEY_U11 : KEY_U12, lockMap);
+    pushStateToCloud();
+    renderAll();
+    showToast(lockMap[id] ? "Test locked." : "Test published.");
+  };
+
+  window.unlockAll = (lockVal) => {
+    TESTS_11.forEach(t => { state.u11[t.id] = t.id === 1 ? false : lockVal; });
+    TESTS_12.forEach(t => { state.u12[t.id] = t.id === 1 ? false : lockVal; });
+    writeStore(KEY_U11, state.u11);
+    writeStore(KEY_U12, state.u12);
+    pushStateToCloud();
+    renderAll();
+    showToast(lockVal ? "Tests locked (First test stays open)." : "All tests published.");
+  };
+
+  window.unlockAll = (lockVal) => {
+    TESTS_11.forEach(t => { state.u11[t.id] = lockVal; });
+    TESTS_12.forEach(t => { state.u12[t.id] = lockVal; });
+    writeStore(KEY_U11, state.u11);
+    writeStore(KEY_U12, state.u12);
+    pushStateToCloud();
+    renderAll();
+    showToast(lockVal ? "All tests locked." : "All tests published.");
+  };
+
+  window.openAuditModal = (cls, id) => {
+    const list = cls === "11" ? TESTS_11 : TESTS_12;
+    state.inspectTest = list.find(x => x.id === id) || null;
+    renderModal();
+  };
+  window.closeAuditModal = () => { state.inspectTest = null; renderModal(); };
+  window.saveAuditAndToggleLock = (cls, id) => {
+    const rating = document.getElementById("auditRating")?.value || "Balanced";
+    const note = document.getElementById("auditNote")?.value || "";
+    const auditMap = getAuditMap(cls);
+    auditMap[id] = { rating, note, auditedAt: Date.now() };
+    writeStore(cls === "11" ? KEY_AUD11 : KEY_AUD12, auditMap);
+    const lockMap = getUnlockMap(cls);
+    lockMap[id] = !lockMap[id];
+    writeStore(cls === "11" ? KEY_U11 : KEY_U12, lockMap);
+    pushStateToCloud();
+    state.inspectTest = null;
+    renderAll();
+    showToast("Audit saved & test availability updated.");
+  };
+
+  window.openSchedule = (cls) => { state.scheduleClass = cls; renderModal(); };
+  window.closeSchedule = () => { state.scheduleClass = null; renderModal(); };
+  window.printSchedule = () => {
+    document.body.classList.add("print-sched");
+    window.print();
+    document.body.classList.remove("print-sched");
+  };
+
+  window.startTest = (cls, id) => {
+    const list = cls === "11" ? TESTS_11 : TESTS_12;
+    const base = list.find(x => x.id === id);
+    if (!base) return;
+    state.activeTest = { ...base, questions: buildQuestions(base) };
+    state.currentQIndex = 0;
+    state.draftAnswer = undefined;
+    state.answers = {};
+    state.review = {};
+    state.visited = { [state.activeTest.questions[0].id]: true };
+    state.result = null;
+    state.confirmSubmit = false;
+    state.secondsLeft = 3600;
+    clearInterval(state.timerId);
+    state.timerId = setInterval(() => {
+      state.secondsLeft = Math.max(0, state.secondsLeft - 1);
+      if (state.secondsLeft === 0) submitExam();
+      else renderModal();
+    }, 1000);
+    renderModal();
+  };
+
+  window.selectDraft = (idx) => { state.draftAnswer = idx; renderModal(); };
+  window.clearDraft = () => {
+    const q = state.activeTest.questions[state.currentQIndex];
+    delete state.answers[q.id];
+    state.draftAnswer = undefined;
+    renderModal();
+  };
+  window.saveAndNext = () => {
+    const q = state.activeTest.questions[state.currentQIndex];
+    if (state.draftAnswer !== undefined) state.answers[q.id] = state.draftAnswer;
+    state.draftAnswer = undefined;
+    if (state.currentQIndex < state.activeTest.questions.length - 1) {
+      state.currentQIndex += 1;
+      state.visited[state.activeTest.questions[state.currentQIndex].id] = true;
+    }
+    renderModal();
+  };
+  window.markReviewAndNext = () => {
+    const q = state.activeTest.questions[state.currentQIndex];
+    if (state.draftAnswer !== undefined) state.answers[q.id] = state.draftAnswer;
+    state.review[q.id] = true;
+    state.draftAnswer = undefined;
+    if (state.currentQIndex < state.activeTest.questions.length - 1) {
+      state.currentQIndex += 1;
+      state.visited[state.activeTest.questions[state.currentQIndex].id] = true;
+    }
+    renderModal();
+  };
+  window.prevQ = () => {
+    if (state.currentQIndex > 0) {
+      state.currentQIndex -= 1;
+      state.draftAnswer = undefined;
+      state.visited[state.activeTest.questions[state.currentQIndex].id] = true;
+      renderModal();
+    }
+  };
+  window.jumpQ = (idx) => {
+    state.currentQIndex = idx;
+    state.draftAnswer = undefined;
+    state.visited[state.activeTest.questions[idx].id] = true;
+    renderModal();
+  };
+  window.requestSubmitExam = () => { state.confirmSubmit = true; renderModal(); };
+  window.cancelSubmitExam = () => { state.confirmSubmit = false; renderModal(); };
+  window.submitExam = () => {
+    clearInterval(state.timerId);
+    const t = state.activeTest;
+    let correct = 0, wrong = 0, skipped = 0;
+    t.questions.forEach(q => {
+      const sel = state.answers[q.id];
+      if (sel === undefined) skipped += 1;
+      else if (sel === q.ans) correct += 1;
+      else wrong += 1;
+    });
+    const score = correct * 4 - wrong;
+    const total = t.questions.length * 4;
+    state.result = { score, total, correct, wrong, skipped };
+    state.confirmSubmit = false;
+    const attMap = getAttemptMap(t.cls);
+    attMap[t.id] = { score, total, ts: Date.now() };
+    writeStore(t.cls === "11" ? KEY_A11 : KEY_A12, attMap);
+    pushStateToCloud();
+    renderAll();
+  };
+  window.closeExam = () => {
+    clearInterval(state.timerId);
+    state.activeTest = null;
+    state.result = null;
+    renderAll();
+  };
+
+  initFirebaseSync();
+  renderAll();
   </script>
+</body>
+</html>
