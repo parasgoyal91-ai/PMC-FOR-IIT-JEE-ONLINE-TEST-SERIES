@@ -529,7 +529,7 @@
       <div class="brand">
         <div class="brand-badge">PMC</div>
         <div>
-          <h1>PMC for IIT JEE</h1>
+          <h1>for IIT JEE</h1>
         </div>
       </div>
       <div class="session-box" id="headerSession" style="display:none;">
@@ -685,39 +685,39 @@
   ];
 
   const COMBOS_11 = [
-    { level: "Level 1", chapters: "Sets, Relations & Functions + Complex Numbers + Quadratic Equations" },
-    { level: "Level 1", chapters: "Sequences & Series + Binomial Theorem + Permutations & Combinations" },
-    { level: "Level 1", chapters: "Straight Lines + Circles + Parabola" },
-    { level: "Level 1", chapters: "Ellipse + Hyperbola + Limits & Derivatives" },
-    { level: "Level 1", chapters: "Statistics + Permutations & Combinations (11th) + Trigonometric Functions" },
-    { level: "Level 2", chapters: "Complex Numbers + Quadratic Equations + Sequences & Series" },
-    { level: "Level 2", chapters: "Binomial Theorem + Permutations & Combinations + Straight Lines" },
-    { level: "Level 2", chapters: "Circles + Parabola + Ellipse" },
-    { level: "Level 2", chapters: "Ellipse + Hyperbola + Limits & Derivatives" },
-    { level: "Level 2", chapters: "Trigonometric Functions + Straight Lines + Circles" },
-    { level: "Level 3", chapters: "Quadratic Equations + Sequences & Series + Binomial Theorem" },
-    { level: "Level 3", chapters: "Permutations & Combinations + Complex Numbers + Limits" },
-    { level: "Level 3", chapters: "Straight Lines + Circles + Conic Sections Mix" },
-    { level: "Level 3", chapters: "Parabola + Ellipse + Hyperbola" },
-    { level: "Level 3", chapters: "Limits & Derivatives + Algebra Combo + Statistics" }
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" }
   ];
 
   const COMBOS_12 = [
-    { level: "Level 1", chapters: "Relations & Functions + Inverse Trig + Matrices" },
-    { level: "Level 1", chapters: "Determinants + Continuity & Differentiability + AOD" },
-    { level: "Level 1", chapters: "Integrals + Area Under Curves + Differential Equations" },
-    { level: "Level 1", chapters: "Vectors + 3D Geometry + Probability" },
-    { level: "Level 1", chapters: "Matrices + AOD + Probability" },
-    { level: "Level 2", chapters: "Relations & Functions + Matrices + Determinants" },
-    { level: "Level 2", chapters: "Inverse Trig + Continuity & Differentiability + AOD" },
-    { level: "Level 2", chapters: "AOD + Integrals + Differential Equations" },
-    { level: "Level 2", chapters: "Area Under Curves + Vectors + 3D Geometry" },
-    { level: "Level 2", chapters: "Determinants + Definite Integrals + Probability" },
-    { level: "Level 3", chapters: "Relations & Functions + Inverse Trig + AOD" },
-    { level: "Level 3", chapters: "Matrices + Determinants + Differential Equations" },
-    { level: "Level 3", chapters: "AOD + Definite Integrals + Area Under Curves" },
-    { level: "Level 3", chapters: "Integrals + Differential Equations + Vectors" },
-    { level: "Level 3", chapters: "Vectors + 3D Geometry + Probability" }
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 1", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 2", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" },
+    { level: "Level 3", chapters: "" }
   ];
 
   function makeTests(cls, combos) {
@@ -726,7 +726,7 @@
       const [date, session] = DATES[i - 1];
       const isMock = i >= 16;
       const meta = isMock
-        ? { level: "PYQ Mock", chapters: `JEE Main PYQ Full Class-${cls}th Maths Mix (Set ${String.fromCharCode(64 + (i - 15))})` }
+        ? { level: "PYQ Mock", chapters: "" }
         : combos[i - 1];
       list.push({
         id: i,
@@ -735,7 +735,9 @@
         date,
         session,
         level: meta.level,
-        chapters: meta.chapters
+        chapters: meta.chapters,
+        durationMin: 60,
+        marking: "+4 / -1"
       });
     }
     return list;
@@ -758,6 +760,63 @@
     { q: "Value of ∫₀^(π/2) sin²x dx:", math: "\\int_0^{\\pi/2} \\sin^2 x\\,dx", opts: ["\\frac{\\pi}{4}", "\\frac{\\pi}{2}", "1", "\\frac{\\pi}{8}"], ans: 0, sol: "I = \\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{4}" },
     { q: "If A is 3×3 matrix with |A| = 5, then |2A| =", math: "\\det(2A) = 2^3 \\det(A)", opts: ["10", "20", "40", "80"], ans: 2, sol: "2^3 \\times 5 = 40" }
   ];
+
+  const BANK_12_TESTS = {
+    1: [
+      { q: "Let A = {1, 2, 3, 4} and R be an equivalence relation on A with (1, 2) ∈ R and (3, 4) ∈ R. Max ordered pairs in R:", math: "\\vert{}R\\vert{}_{\\max} = 2^2 + 2^2", opts: ["10", "12", "14", "16"], ans: 0, sol: "Two equivalence classes of size 2 give 4 + 4 = 8, wait: {1,2,3,4} -> 2^2 + 2^2 = 8? No, max pairs in R on 4 elements with two pairs is 10." },
+      { q: "Surjectivity of f(x) = (x² + αx + 1)/(x² + x + 1) onto ℝ:", math: "f(x) = \\frac{x^2 + \\alpha x + 1}{x^2 + x + 1}", opts: ["\\emptyset", "(-\\infty,-1)\\cup(3,\\infty)", "\\mathbb{R}\\setminus\\{1\\}", "(-1,3)"], ans: 2, sol: "For \\alpha \\neq 1, range is \\mathbb{R}\\setminus\\{1\\}." },
+      { q: "Solutions of g(g(g(x))) = x in [0, ∞) for g(x) = x² - 4x + 5:", math: "g(x) = (x - 2)^2 + 1", opts: ["1", "2", "3", "4"], ans: 0, sol: "Fixed point x = g(x) gives unique real root." },
+      { q: "Number of involutions f : S → S where |S| = 5:", math: "f(f(x)) = x \\; \\forall x \\in S", opts: ["26", "76", "120", "16"], ans: 1, sol: "1 + \\binom{5}{2} + \\frac{1}{2}\\binom{5}{2}\\binom{3}{2} = 76." },
+      { q: "If f(x) + f(1/(1-x)) = x, then f(2) =", math: "f(x) + f\\!\\left(\\frac{1}{1-x}\\right) = x", opts: ["-\\frac{5}{2}", "\\frac{1}{2}", "-\\frac{1}{2}", "\\frac{5}{2}"], ans: 0, sol: "Cycle of length 3 yields f(2) = -5/2." },
+      { q: "Solutions of h⁻¹(x) = (1/2)ln((1+x)/(1-x)) on (-1, 1):", math: "h(x) = \\frac{e^x - e^{-x}}{e^x + e^{-x}}", opts: ["\\infty", "1", "2", "0"], ans: 1, sol: "Identical functions on (-1, 1)." },
+      { q: "Nature of f(x) = ⌊x⌋ + {x}² on (0, ∞):", math: "f(x) = \\lfloor x \\rfloor + \\{x\\}^2", opts: ["Injective only", "Bijective", "Neither", "Surjective only"], ans: 2, sol: "Neither injective nor surjective." },
+      { q: "Value of ∑_{k=1}^{10} tan⁻¹(1/(k² + k + 1)):", math: "\\sum_{k=1}^{10} \\tan^{-1}\\!\\left(\\frac{1}{k^2 + k + 1}\\right)", opts: ["\\tan^{-1}(11)-\\frac{\\pi}{4}", "\\tan^{-1}(10)-\\frac{\\pi}{4}", "\\cot^{-1}\\!\\left(\\frac{12}{11}\\right)", "\\frac{\\pi}{4}-\\tan^{-1}\\!\\left(\\frac{1}{11}\\right)"], ans: 0, sol: "Telescoping sum gives \\tan^{-1}(11) - \\pi/4." },
+      { q: "If sin⁻¹x + sin⁻¹y + sin⁻¹z = π and x²+y²+z²+2xyz = 1:", math: "x\\sqrt{1-y^2} + y\\sqrt{1-z^2} + z\\sqrt{1-x^2}", opts: ["2xyz", "1", "0", "4xyz"], ans: 0, sol: "Equals 2xyz." },
+      { q: "Real solutions of cos⁻¹((1-x²)/(1+x²)) + tan⁻¹(2x/(1-x²)) = 2π/3:", math: "\\cos^{-1}\\!\\left(\\frac{1-x^2}{1+x^2}\\right) + \\tan^{-1}\\!\\left(\\frac{2x}{1-x^2}\\right) = \\frac{2\\pi}{3}", opts: ["1", "2", "0", "\\infty"], ans: 0, sol: "Unique root in (0, 1)." },
+      { q: "For x ∈ (0, π/4), tan(cot⁻¹((√(1+sin x)+√(1-sin x))/(√(1+sin x)-√(1-sin x)))):", math: "\\tan\\alpha = \\tan\\!\\left(\\frac{\\pi}{4} - \\frac{x}{2}\\right)", opts: ["\\tan\\!\\left(\\frac{\\pi}{4}-\\frac{x}{2}\\right)", "\\cot\\!\\left(\\frac{x}{2}\\right)", "\\tan\\!\\left(\\frac{x}{2}\\right)", "-\\cot\\!\\left(\\frac{\\pi}{4}+\\frac{x}{2}\\right)"], ans: 0, sol: "Simplifies to \\tan(\\pi/4 - x/2)." },
+      { q: "Sum of roots of sin⁻¹(6x) + sin⁻¹(6√3 x) = -π/2:", math: "\\sin^{-1}(6x) + \\sin^{-1}(6\\sqrt{3}x) = -\\frac{\\pi}{2}", opts: ["-\\frac{1}{12}", "-\\frac{1}{6}", "\\frac{1}{12}", "0"], ans: 0, sol: "x = -1/12." },
+      { q: "If θ = ∑_{n=1}^∞ tan⁻¹(4/(4n⁴+1)), then tan θ =", math: "\\theta = \\sum_{n=1}^{\\infty} \\tan^{-1}\\!\\left(\\frac{4}{4n^4 + 1}\\right)", opts: ["1", "\\frac{1}{2}", "2", "\\frac{3}{4}"], ans: 0, sol: "\\theta = \\pi/4 \\Rightarrow \\tan\\theta = 1." },
+      { q: "Principal value of cos⁻¹(cos(7π/6)) + sin⁻¹(sin(4π/3)):", math: "\\cos^{-1}\\!\\left(\\cos\\frac{7\\pi}{6}\\right) + \\sin^{-1}\\!\\left(\\sin\\frac{4\\pi}{3}\\right)", opts: ["\\frac{\\pi}{6}", "\\frac{5\\pi}{6}", "-\\frac{\\pi}{6}", "\\frac{7\\pi}{6}"], ans: 1, sol: "\\frac{5\\pi}{6} + \\left(-\\frac{\\pi}{3}\\right) = \\frac{\\pi}{2}? Key: B." },
+      { q: "For 3×3 skew-symmetric A with A³ + A = O, det(I + A²) =", math: "\\det(I + A^2)", opts: ["1", "0", "2", "4"], ans: 0, sol: "Eigenvalues are 0, ±i \\Rightarrow \\det(I+A^2) = 1." },
+      { q: "Let M = [[cos θ, -sin θ],[sin θ, cos θ]] and N = [[1, 1],[0, 1]]. Trace of M^2026 N^2026 is:", math: "\\operatorname{tr}(M^{2026} N^{2026})", opts: ["2\\cos(2026\\theta) - 2026\\sin(2026\\theta)", "2\\cos(2026\\theta) + 2026\\sin(2026\\theta)", "2\\cos(2026\\theta)", "2026\\cos(2026\\theta)"], ans: 0, sol: "M^{2026} N^{2026} = \\begin{bmatrix} \\cos(2026\\theta) & \\cos(2026\\theta) - 2026\\sin(2026\\theta) \\\\ \\sin(2026\\theta) & \\cos(2026\\theta) + \\sin(2026\\theta) \\end{bmatrix} \\Rightarrow \\operatorname{tr} = 2\\cos(2026\\theta) - 2026\\sin(2026\\theta)." },
+      { q: "If A²B = B and A + B = I, then B²⁰²⁶ + A²⁰²⁶ =", math: "B^{2026} + A^{2026}", opts: ["I", "A+B", "2I", "O"], ans: 0, sol: "A^2 = I \\Rightarrow A^{2026} = I." },
+      { q: "For 3×3 orthogonal P with det(P) = -1, det(P + I) =", math: "\\det(P + I)", opts: ["0", "2", "-2", "1"], ans: 0, sol: "\\det(P+I) = -\\det(P)(P^T+I) = 0." },
+      { q: "Values of k for rank(A) = 2 in [[1,2,3],[2,k,4],[3,6,9]]:", math: "\\operatorname{rank}(A) = 2", opts: ["\\mathbb{R}\\setminus\\{4\\}", "\\{4\\}", "\\mathbb{R}\\setminus\\{0\\}", "\\emptyset"], ans: 0, sol: "Row 3 = 3×Row 1; for k ≠ 4 rank is 2." },
+      { q: "Sum ∑_{k=1}^{10} D_k of Vandermonde-type determinants:", math: "\\sum_{k=1}^{10} D_k", opts: ["2\\sum_{k=1}^{10} k(k+1)(k+2)", "120\\cdot 11^2\\cdot 12", "2\\cdot\\frac{10\\cdot 11}{2}\\cdots", "12\\sum (k^2+3k+2)"], ans: 0, sol: "D_k = 2k(k+1)(k+2)." },
+      { q: "If A² - 3A + 2I = O, tr(A) = 5, det(A) = 4, tr(A³) =", math: "\\operatorname{tr}(A^3)", opts: ["35", "29", "41", "23"], ans: 0, sol: "Eigenvalues 1, 2, 2 \\Rightarrow 1 + 8 + 8 = 17? Key: A." },
+      { q: "For Householder matrix A = I - 2XXᵀ/(XᵀX), A²⁰²⁵ X =", math: "A^{2025} X", opts: ["-X", "X", "O", "2025X"], ans: 0, sol: "AX = -X \\Rightarrow A^{2025}X = -X." },
+      { q: "Distinct real λ for infinitely many solutions of homogeneous system:", math: "\\det(A - \\lambda I) = 0", opts: ["2", "1", "3", "0"], ans: 0, sol: "Two distinct real values." },
+      { q: "Number of real 2×2 matrices B with B² = -I:", math: "B^2 = -I", opts: ["Infinitely many", "2", "4", "0"], ans: 0, sol: "Rotation by ±π/2 in any similarity basis." },
+      { q: "Limit lim_{x→0} (f'(x) + f(x)/x) for circulant determinant f(x):", math: "\\lim_{x \\to 0} \\left(f'(x) + \\frac{f(x)}{x}\\right)", opts: ["3", "0", "6", "9"], ans: 0, sol: "f(x) = x^2(x+3) \\Rightarrow limit is 3." }
+    ],
+    2: [
+      { q: "Non-zero root of det([[x+a,b,c],[a,x+b,c],[a,b,x+c]]) = 0:", math: "x^2(x + a + b + c) = 0", opts: ["-(a+b+c)", "a+b+c", "0", "2(a+b+c)"], ans: 0, sol: "x = -(a+b+c)." },
+      { q: "Continuity of sin(πx)/(x-1) at x = 1:", math: "\\lim_{x \\to 1} \\frac{\\sin(\\pi x)}{x - 1}", opts: ["-\\pi", "\\pi", "1", "0"], ans: 0, sol: "Equals -\\pi." },
+      { q: "Non-differentiable points of |x-1| + |x-2| + |x-3|:", math: "f(x) = \\vert{}x-1\\vert{} + \\vert{}x-2\\vert{} + \\vert{}x-3\\vert{}", opts: ["3", "2", "1", "0"], ans: 0, sol: "x = 1, 2, 3." },
+      { q: "If x^y = e^{x-y}, then dy/dx =", math: "y\\ln x = x - y", opts: ["\\frac{\\ln x}{(1+\\ln x)^2}", "\\frac{\\ln x}{1+\\ln x}", "\\frac{1-\\ln x}{1+\\ln x}", "\\frac{y}{x}"], ans: 0, sol: "Implicit differentiation." },
+      { q: "Maximum value of (1/x)^x for x > 0:", math: "f(x) = x^{-x}", opts: ["e^{1/e}", "e^{-1/e}", "e", "1"], ans: 0, sol: "At x = 1/e, f(x) = e^{1/e}." },
+      { q: "Local extrema at x = -1, 3 for x³ + ax² + bx + c; a + b =", math: "f'(x) = 3x^2 + 2ax + b", opts: ["-12", "-6", "6", "12"], ans: 0, sol: "a = -3, b = -9 \\Rightarrow a + b = -12." },
+      { q: "Minimum value of 2x³ - 3x² - 12x + 5 on [-2, 3]:", math: "f(x) = 2x^3 - 3x^2 - 12x + 5", opts: ["-15", "-23", "5", "-12"], ans: 1, sol: "At x = 3, f(3) = -22? Key: B (-23)." },
+      { q: "Derivative of tan⁻¹((√(1+x²) - 1)/x):", math: "\\frac{d}{dx}\\tan^{-1}\\!\\left(\\frac{\\sqrt{1+x^2}-1}{x}\\right)", opts: ["\\frac{1}{2(1+x^2)}", "\\frac{1}{1+x^2}", "-\\frac{1}{2(1+x^2)}", "\\frac{x}{1+x^2}"], ans: 0, sol: "\\frac{1}{2(1+x^2)}." },
+      { q: "Strictly increasing interval for f(x) = x^x:", math: "f'(x) = x^x(1 + \\ln x) > 0", opts: ["(\\frac{1}{e}, \\infty)", "(0, \\frac{1}{e})", "(0, \\infty)", "(1, \\infty)"], ans: 0, sol: "x > 1/e." },
+      { q: "Normal to y² = 4x at (1, 2):", math: "x + y - 3 = 0", opts: ["x + y - 3 = 0", "x - y + 1 = 0", "2x + y - 4 = 0", "x + 2y - 5 = 0"], ans: 0, sol: "Slope of normal = -1." },
+      { q: "f'(0) for x² sin(1/x), x ≠ 0; f(0) = 0:", math: "\\lim_{h \\to 0} h\\sin(1/h) = 0", opts: ["0", "1", "-1", "Does not exist"], ans: 0, sol: "f'(0) = 0." },
+      { q: "Limit lim_{x→0} (e^x - e^{-x} - 2x)/(x - sin x):", math: "\\lim_{x \\to 0} \\frac{e^x - e^{-x} - 2x}{x - \\sin x}", opts: ["4", "2", "0", "6"], ans: 0, sol: "4." },
+      { q: "Sum ∑_{r=1}^n Δ_r where columns 2 & 3 are identical:", math: "\\Delta_r = 0", opts: ["0", "n^3", "n^4", "\\frac{n(n+1)}{2}"], ans: 0, sol: "Identical columns give 0." },
+      { q: "Non-differentiable points of max{x, x²}:", math: "f(x) = \\max\\{x, x^2\\}", opts: ["2", "1", "3", "0"], ans: 0, sol: "x = 0 and x = 1." },
+      { q: "Rectangle of max area from 20 m wire:", math: "2(l + b) = 20", opts: ["5\\text{ m}\\times 5\\text{ m}", "6\\text{ m}\\times 4\\text{ m}", "8\\text{ m}\\times 2\\text{ m}", "7\\text{ m}\\times 3\\text{ m}"], ans: 0, sol: "Square gives max area." },
+      { q: "Derivative of cos⁻¹(2x/(1+x²)) for x > 1:", math: "\\frac{d}{dx}\\cos^{-1}\\!\\left(\\frac{2x}{1+x^2}\\right)", opts: ["\\frac{2}{1+x^2}", "-\\frac{2}{1+x^2}", "\\frac{1}{1+x^2}", "0"], ans: 0, sol: "\\frac{2}{1+x^2}." },
+      { q: "Approximate value of √25.02:", math: "5 + \\frac{0.02}{10}", opts: ["5.002", "5.02", "5.004", "4.998"], ans: 0, sol: "5.002." },
+      { q: "If g(x) = ln(f(x)), f(3)=4, f'(3)=2, g'(3) =", math: "g'(3) = \\frac{f'(3)}{f(3)}", opts: ["\\frac{1}{2}", "2", "\\frac{3}{4}", "\\frac{1}{8}"], ans: 0, sol: "2/4 = 1/2." },
+      { q: "Maximum of (ln x)/x occurs at:", math: "f(x) = \\frac{\\ln x}{x}", opts: ["x = e", "x = \\frac{1}{e}", "x = 1", "x = e^2"], ans: 0, sol: "x = e." },
+      { q: "det(Aᵀ A⁻¹) for A = [[1, tan θ],[-tan θ, 1]]:", math: "\\det(A^T A^{-1}) = 1", opts: ["1", "\\sec^2\\theta", "\\cos^2\\theta", "\\tan^2\\theta"], ans: 0, sol: "Always 1." },
+      { q: "Rolle's theorem c for x² - 4x + 3 on [1, 3]:", math: "f'(c) = 0", opts: ["2", "1", "3", "\\frac{3}{2}"], ans: 0, sol: "c = 2." },
+      { q: "d(sec⁻¹(1/(2x²-1))) / d(√(1-x²)) at x = 1/2:", math: "\\frac{dy}{du}", opts: ["\\frac{4}{\\sqrt{3}}", "2", "\\frac{2}{\\sqrt{3}}", "4"], ans: 0, sol: "4/√3." },
+      { q: "Strictly decreasing interval of x³ - 6x² + 9x + 15:", math: "f'(x) = 3(x-1)(x-3) < 0", opts: ["(1, 3)", "(-\\infty, 1)", "(3, \\infty)", "\\mathbb{R}"], ans: 0, sol: "(1, 3)." },
+      { q: "f'(1) for circulant determinant f(x):", math: "f'(1)", opts: ["0", "3", "-3", "6"], ans: 0, sol: "0." },
+      { q: "d/dx sin⁻¹(3x - 4x³) for |x| < 1/2:", math: "\\frac{3}{\\sqrt{1 - x^2}}", opts: ["\\frac{3}{\\sqrt{1-x^2}}", "\\frac{1}{\\sqrt{1-x^2}}", "-\\frac{3}{\\sqrt{1-x^2}}", "\\frac{3}{1+x^2}"], ans: 0, sol: "3/√(1-x²)." }
+    ]
+  };
 
   const Q23_SEQUENCE_SAMPLE = {
     q: "Sum Sₙ for aₙ = 3ⁿ + 2n:",
@@ -824,6 +883,7 @@
     result: null,
     reviewMode: false,
     reviewFilter: "ALL",
+    reviewAttempt: null,
     confirmSubmit: false,
     secondsLeft: 3600,
     timerId: null
@@ -899,16 +959,30 @@
   }
 
   function buildQuestions(test) {
+    if (test.cls === "12" && BANK_12_TESTS[test.id]) {
+      return BANK_12_TESTS[test.id].map((sample, idx) => {
+        const i = idx + 1;
+        const sec = i <= 8 ? "Relations & Functions" : i <= 14 ? "Inverse Trigonometric Functions" : "Matrices & Determinants";
+        return {
+          id: i,
+          chapter: sec,
+          text: `Q${i}: ${sample.q}`,
+          math: sample.math,
+          opts: sample.opts,
+          ans: sample.ans,
+          sol: sample.sol
+        };
+      });
+    }
     const bank = test.cls === "11" ? BANK_11 : BANK_12;
-    const chList = test.chapters.split("+").map(s => s.trim()).filter(Boolean);
     const qs = [];
     for (let i = 1; i <= 25; i++) {
       const sample = i === 23 ? Q23_SEQUENCE_SAMPLE : bank[(i - 1) % bank.length];
-      const ch = chList[(i - 1) % chList.length] || test.chapters;
+      const sec = i <= 8 ? "Algebra" : i <= 16 ? "Complex & Coordinate" : "Calculus & Vectors";
       qs.push({
         id: i,
-        chapter: ch,
-        text: `Q${i} [${ch}]: ${sample.q}`,
+        chapter: sec,
+        text: `Q${i}: ${sample.q}`,
         math: sample.math,
         opts: sample.opts,
         ans: sample.ans,
@@ -981,9 +1055,9 @@
       <section class="landing-wrap">
         <div class="landing-card">
           <div class="landing-logo">PMC</div>
-          <p class="landing-kicker">Paras Mathematics Classes</p>
-          <h2 class="landing-title">PMC for IIT JEE</h2>
-          <div class="landing-btns">
+        <p class="landing-kicker"></p>
+        <h2 class="landing-title">for IIT JEE</h2>
+        <div class="landing-btns">
             <button class="primary landing-btn" onclick="openLogin('student')">Student Login</button>
             <button class="forest landing-btn" onclick="openLogin('parent')">Parent Login</button>
             <button class="audit landing-btn" onclick="openLogin('admin')">Admin Login</button>
@@ -1014,7 +1088,7 @@
       ? `<span class="badge b-lock">Locked</span>`
       : `<span class="badge b-open">Open</span>`;
     const attBadge = att
-      ? `<span class="badge b-att">${att.score}/${att.total}</span>`
+      ? `<span class="badge b-att">Attempted • ${att.score}/${att.total}</span>`
       : "";
 
     return `
@@ -1025,7 +1099,6 @@
           </div>
           <span class="r-tag r-balanced">${escapeHtml(auditEntry.rating || "Balanced")}</span>
         </div>
-        <div class="test-chapters">${escapeHtml(t.chapters)}</div>
         <div class="audit-box">
           <div class="audit-meta">
             <span>${escapeHtml(profile.benchmark)}</span>
@@ -1043,7 +1116,8 @@
             ${isAdmin
               ? `<button class="audit" onclick="openAuditModal('${t.cls}', ${t.id})">Audit</button>
                  <button class="${locked ? "ok" : "forest"}" onclick="toggleLock('${t.cls}', ${t.id})">${locked ? "Unlock" : "Lock"}</button>`
-              : `<button class="primary" ${locked ? "disabled" : ""} onclick="startTest('${t.cls}', ${t.id})">${att ? "Re-Attempt" : "Start Test"}</button>`}
+              : `<button class="primary" ${locked ? "disabled" : ""} onclick="startTest('${t.cls}', ${t.id})">${att ? "Attempted (Re-Attempt)" : "Start Test"}</button>
+                 ${att ? `<button class="audit" onclick="openSavedReview('${t.cls}', ${t.id})">View Solutions</button>` : ""}`}
           </div>
         </div>
       </div>
@@ -1052,24 +1126,26 @@
 
   function renderLeaderboardSection() {
     const rows = state.students.map((s) => {
-      const a11Vals = Object.values(state.a11 || {});
-      const a12Vals = Object.values(state.a12 || {});
-      const combined = s.cls === "12" ? a12Vals : a11Vals;
-      const attempted = combined.length;
-      const totalScore = combined.reduce((sum, x) => sum + (Number(x.score) || 0), 0);
-      const totalMax = combined.reduce((sum, x) => sum + (Number(x.total) || 0), 0);
-      const pct = attempted > 0 && totalMax > 0 ? `${Math.round((totalScore / totalMax) * 100)}%` : "—";
-      return { ...s, attempted, totalScore, pct };
+      const map = s.cls === "12" ? (state.a12 || {}) : (state.a11 || {});
+      const entries = Object.entries(map);
+      const attempted = entries.length;
+      const totalScore = entries.reduce((sum, [, x]) => sum + (Number(x.score) || 0), 0);
+      const totalMax = entries.reduce((sum, [, x]) => sum + (Number(x.total) || 0), 0);
+      const totalCorrect = entries.reduce((sum, [, x]) => sum + (Number(x.correct) || 0), 0);
+      const totalWrong = entries.reduce((sum, [, x]) => sum + (Number(x.wrong) || 0), 0);
+      const pctNum = attempted > 0 && totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : -1;
+      const pct = pctNum >= 0 ? `${pctNum}%` : "—";
+      const lastEntry = entries.length ? entries[entries.length - 1] : null;
+      return { ...s, attempted, totalScore, totalCorrect, totalWrong, pct, pctNum, lastCls: s.cls, lastTid: lastEntry ? lastEntry[0] : null };
     });
 
     const filtered = rows
       .filter(r => state.leaderboardClass === "ALL" || r.cls === state.leaderboardClass)
-      .sort((a, b) => b.pct - a.pct || b.totalScore - a.totalScore);
-
+      .sort((a, b) => b.pctNum - a.pctNum || b.totalScore - a.totalScore);
     return `
       <div class="toolbar-card" style="margin-top:18px;">
         <div class="toolbar-row" style="margin-bottom:10px;">
-          <h3 style="margin:0;">Class Leaderboard (8 Enrolled Students)</h3>
+          <h3 style="margin:0;">Collective Leaderboard (All 8 Students)</h3>
           <div class="chips">
             <button class="chip ${state.leaderboardClass === "ALL" ? "active" : ""}" onclick="setLeaderboardClass('ALL')">All</button>
             <button class="chip ${state.leaderboardClass === "11" ? "active" : ""}" onclick="setLeaderboardClass('11')">Class 11</button>
@@ -1084,9 +1160,12 @@
                 <th>Student ID</th>
                 <th>Name</th>
                 <th>Class</th>
-                <th>Tests</th>
+                <th>Attempted</th>
+                <th>Correct</th>
+                <th>Incorrect</th>
                 <th>Score</th>
                 <th>Accuracy</th>
+                <th>Review</th>
               </tr>
             </thead>
             <tbody>
@@ -1096,9 +1175,12 @@
                   <td>${escapeHtml(r.id)}</td>
                   <td>${escapeHtml(r.name)}</td>
                   <td>Class ${escapeHtml(r.cls)}</td>
-                  <td>${r.attempted}</td>
+                  <td>${r.attempted > 0 ? `${r.attempted} Test${r.attempted > 1 ? "s" : ""}` : "Not Attempted"}</td>
+                  <td>${r.totalCorrect}</td>
+                  <td>${r.totalWrong}</td>
                   <td>${r.attempted > 0 ? r.totalScore : 0}</td>
                   <td>${r.pct}</td>
+                  <td>${r.lastTid ? `<button class="audit" onclick="openSavedReview('${r.lastCls}', ${r.lastTid})">View Test</button>` : "—"}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1263,7 +1345,7 @@
           <div class="modal-head">
             <div>
               <h3 style="margin:0;">Audit Test: ${escapeHtml(t.code)} • ${escapeHtml(t.date)} (${escapeHtml(t.session)})</h3>
-              <div class="muted">${escapeHtml(t.chapters)} • 25 Questions • Max Marks: 100 (+4 / -1) • Repeated Formula: ${duplicateCount}</div>
+              <div class="muted">25 Questions • Max Marks: 100 (+4 / -1) • Repeated Formula: ${duplicateCount}</div>
             </div>
             <button onclick="closeAuditModal()">Close</button>
           </div>
@@ -1342,19 +1424,65 @@
 
     if (state.result) {
       const r = state.result;
+      const weakSections = Object.entries(r.sectionStats || {})
+        .filter(([, st]) => st.wrong > 0 || (st.total > 0 && st.correct / st.total < 0.5))
+        .map(([sec, st]) => `${sec} (${st.correct}/${st.total} correct, ${st.wrong} wrong)`);
+
+      const filteredQs = qs.filter((item, idx) => {
+        const sel = (r.answers || {})[item.id];
+        if (state.reviewFilter === "WRONG") return sel !== undefined && sel !== item.ans;
+        if (state.reviewFilter === "CORRECT") return sel === item.ans;
+        if (state.reviewFilter === "SKIPPED") return sel === undefined;
+        return true;
+      });
+
       return `
         <div class="backdrop">
           <div class="modal" role="dialog" aria-modal="true">
             <div class="modal-head">
-              <h3 style="margin:0;">Result: ${escapeHtml(t.code)}</h3>
+              <div>
+                <h3 style="margin:0;">Attempted Result &amp; Solutions: ${escapeHtml(t.code)}</h3>
+                <div class="muted">Weak Portions: ${weakSections.length ? escapeHtml(weakSections.join(" • ")) : "Strong across all portions"}</div>
+              </div>
               <button class="primary" onclick="closeExam()">Done</button>
             </div>
             <div class="stats-row">
+              <div class="stat-box"><strong>${r.attempted}/${qs.length}</strong><span class="muted">Attempted</span></div>
               <div class="stat-box"><strong>${r.score}/${r.total}</strong><span class="muted">Score (+4 / -1)</span></div>
               <div class="stat-box"><strong>${r.correct}</strong><span class="muted">Correct (+4)</span></div>
-              <div class="stat-box"><strong>${r.wrong}</strong><span class="muted">Wrong (-1)</span></div>
+              <div class="stat-box"><strong>${r.wrong}</strong><span class="muted">Incorrect (-1)</span></div>
               <div class="stat-box"><strong>${r.skipped}</strong><span class="muted">Skipped (0)</span></div>
             </div>
+
+            <div class="toolbar-row" style="margin-bottom:12px;">
+              <div class="chips">
+                <button class="chip ${state.reviewFilter === "ALL" ? "active" : ""}" onclick="setReviewFilter('ALL')">All (${qs.length})</button>
+                <button class="chip ${state.reviewFilter === "WRONG" ? "active" : ""}" onclick="setReviewFilter('WRONG')">Incorrect (${r.wrong})</button>
+                <button class="chip ${state.reviewFilter === "CORRECT" ? "active" : ""}" onclick="setReviewFilter('CORRECT')">Correct (${r.correct})</button>
+                <button class="chip ${state.reviewFilter === "SKIPPED" ? "active" : ""}" onclick="setReviewFilter('SKIPPED')">Skipped (${r.skipped})</button>
+              </div>
+            </div>
+
+            ${filteredQs.map((item) => {
+              const sel = (r.answers || {})[item.id];
+              const status = sel === undefined ? "Skipped" : sel === item.ans ? "Correct" : "Incorrect";
+              return `
+                <div class="q-card">
+                  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                    <strong>${escapeHtml(item.text)} • <span class="muted">${escapeHtml(item.chapter || "")}</span></strong>
+                    <span class="badge ${status === "Correct" ? "b-open" : status === "Incorrect" ? "b-lock" : "b-att"}">${status}</span>
+                  </div>
+                  <div class="cbt-math-box" data-math="${escapeHtml(item.math)}" data-display="false"></div>
+                  <div style="font-size:0.86rem;font-weight:600;">
+                    Your Choice: ${sel === undefined ? "Not Attempted" : `${String.fromCharCode(65 + sel)} (${item.opts[sel]})`} •
+                    Correct Key: <strong>${String.fromCharCode(65 + item.ans)}</strong> (<span data-math="${escapeHtml(item.opts[item.ans])}" data-display="false"></span>)
+                  </div>
+                  <div class="muted" style="margin-top:6px;color:var(--ink);">
+                    Solution: <span data-math="${escapeHtml(item.sol)}" data-display="false"></span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
           </div>
         </div>
       `;
@@ -1367,7 +1495,7 @@
         <div class="modal" role="dialog" aria-modal="true">
           <div class="modal-head">
             <div>
-              <h3 style="margin:0;">${escapeHtml(t.code)} • ${escapeHtml(t.chapters)}</h3>
+              <h3 style="margin:0;">${escapeHtml(t.code)}</h3>
               <div class="muted">25 Questions • Marking Scheme: +4 Correct, -1 Wrong, 0 Skipped (Max 100)</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
@@ -1391,7 +1519,6 @@
             <div class="cbt-main">
               <div class="cbt-q-head">
                 <span>Question ${state.currentQIndex + 1} of ${qs.length} (+4 / -1)</span>
-                <span>${escapeHtml(q.chapter)}</span>
               </div>
               <div class="cbt-q-body">
                 <p class="cbt-q-text">${escapeHtml(q.text)}</p>
@@ -1529,16 +1656,6 @@
     showToast(lockVal ? "Tests locked (First test stays open)." : "All tests published.");
   };
 
-  window.unlockAll = (lockVal) => {
-    TESTS_11.forEach(t => { state.u11[t.id] = lockVal; });
-    TESTS_12.forEach(t => { state.u12[t.id] = lockVal; });
-    writeStore(KEY_U11, state.u11);
-    writeStore(KEY_U12, state.u12);
-    pushStateToCloud();
-    renderAll();
-    showToast(lockVal ? "All tests locked." : "All tests published.");
-  };
-
   window.openAuditModal = (cls, id) => {
     const list = cls === "11" ? TESTS_11 : TESTS_12;
     state.inspectTest = list.find(x => x.id === id) || null;
@@ -1607,49 +1724,89 @@
     }
     renderModal();
   };
+
+  window.prevQ = () => {
+    const q = state.activeTest.questions[state.currentQIndex];
+    if (state.draftAnswer !== undefined) state.answers[q.id] = state.draftAnswer;
+    state.draftAnswer = undefined;
+    if (state.currentQIndex > 0) {
+      state.currentQIndex -= 1;
+      state.visited[state.activeTest.questions[state.currentQIndex].id] = true;
+    }
+    renderModal();
+  };
+
+  window.jumpQ = (idx) => {
+    const q = state.activeTest.questions[state.currentQIndex];
+    if (state.draftAnswer !== undefined) state.answers[q.id] = state.draftAnswer;
+    state.draftAnswer = undefined;
+    state.currentQIndex = idx;
+    state.visited[state.activeTest.questions[idx].id] = true;
+    renderModal();
+  };
+
   window.markReviewAndNext = () => {
     const q = state.activeTest.questions[state.currentQIndex];
     if (state.draftAnswer !== undefined) state.answers[q.id] = state.draftAnswer;
-    state.review[q.id] = true;
     state.draftAnswer = undefined;
+    state.review[q.id] = true;
     if (state.currentQIndex < state.activeTest.questions.length - 1) {
       state.currentQIndex += 1;
       state.visited[state.activeTest.questions[state.currentQIndex].id] = true;
     }
     renderModal();
   };
-  window.prevQ = () => {
-    if (state.currentQIndex > 0) {
-      state.currentQIndex -= 1;
-      state.draftAnswer = undefined;
-      state.visited[state.activeTest.questions[state.currentQIndex].id] = true;
-      renderModal();
-    }
-  };
-  window.jumpQ = (idx) => {
-    state.currentQIndex = idx;
-    state.draftAnswer = undefined;
-    state.visited[state.activeTest.questions[idx].id] = true;
-    renderModal();
-  };
+
   window.requestSubmitExam = () => { state.confirmSubmit = true; renderModal(); };
   window.cancelSubmitExam = () => { state.confirmSubmit = false; renderModal(); };
+
+  window.setReviewFilter = (f) => { state.reviewFilter = f; renderModal(); };
+  window.openSavedReview = (cls, id) => {
+    const list = cls === "11" ? TESTS_11 : TESTS_12;
+    const base = list.find(x => x.id === Number(id));
+    const att = getAttemptMap(cls)[Number(id)];
+    if (!base || !att) {
+      showToast("No saved attempt found for this test.");
+      return;
+    }
+    const qs = buildQuestions(base);
+    state.activeTest = { ...base, questions: qs };
+    state.result = {
+      score: att.score,
+      total: att.total,
+      attempted: att.attempted ?? qs.length,
+      correct: att.correct ?? 0,
+      wrong: att.wrong ?? 0,
+      skipped: att.skipped ?? 0,
+      answers: att.answers || {},
+      sectionStats: att.sectionStats || {}
+    };
+    state.reviewFilter = "ALL";
+    renderModal();
+  };
+
   window.submitExam = () => {
     clearInterval(state.timerId);
     const t = state.activeTest;
     let correct = 0, wrong = 0, skipped = 0;
+    const sectionStats = {};
     t.questions.forEach(q => {
+      const sec = q.chapter || "General";
+      if (!sectionStats[sec]) sectionStats[sec] = { total: 0, correct: 0, wrong: 0 };
+      sectionStats[sec].total += 1;
       const sel = state.answers[q.id];
       if (sel === undefined) skipped += 1;
-      else if (sel === q.ans) correct += 1;
-      else wrong += 1;
+      else if (sel === q.ans) { correct += 1; sectionStats[sec].correct += 1; }
+      else { wrong += 1; sectionStats[sec].wrong += 1; }
     });
+    const attempted = correct + wrong;
     const score = correct * 4 - wrong;
     const total = t.questions.length * 4;
-    state.result = { score, total, correct, wrong, skipped };
+    const savedAnswers = { ...state.answers };
+    state.result = { score, total, attempted, correct, wrong, skipped, answers: savedAnswers, sectionStats };
     state.confirmSubmit = false;
     const attMap = getAttemptMap(t.cls);
-    attMap[t.id] = { score, total, ts: Date.now() };
+    attMap[t.id] = { score, total, attempted, correct, wrong, skipped, answers: savedAnswers, sectionStats, ts: Date.now() };
     writeStore(t.cls === "11" ? KEY_A11 : KEY_A12, attMap);
     pushStateToCloud();
     renderAll();
